@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local agent configuration
+/.kilo/
+
+# Generated Rive build files
+/rive/chacha/build/

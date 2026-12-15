@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 304" width="480" height="608" role="img" aria-label="Chacha, the GyaniChacha mascot, neutral">
+  <title>Chacha, the GyaniChacha mascot, neutral</title>
+  <ellipse cx="120" cy="296" rx="72" ry="7" fill="#24243E" opacity="0.08" />
+  <path d="M76 252h34v30H76zM130 252h34v30h-34z" fill="#33405E" />
+  <ellipse cx="92" cy="288" rx="21" ry="8" fill="#6B4A2F" />
+  <ellipse cx="148" cy="288" rx="21" ry="8" fill="#6B4A2F" />
+  <path d="M105 160h30v42h-30z" fill="#C98A62" />
+  <path d="M58 200c12-10 38-16 62-16s50 6 62 16c8 26 12 44 12 60-24 10-50 15-74 15s-50-5-74-15c0-16 4-34 12-60z" fill="#6C50CD" />
+  <path d="M103 186h34l-17 30z" fill="#FFFAF2" />
+  <circle cx="120" cy="226" r="3.2" fill="#FFB340" />
+  <circle cx="120" cy="238" r="3.2" fill="#FFB340" />
+  <rect x="150" y="214" width="13" height="13" rx="2" transform="rotate(12 156 220)" fill="#FFB340" opacity="0.85" />
+  
+        <path d="M64 212C54 230 56 246 68 256" fill="none" stroke="#6C50CD" stroke-width="17" stroke-linecap="round" />
+        <path d="M176 212C186 230 184 246 172 256" fill="none" stroke="#6C50CD" stroke-width="17" stroke-linecap="round" />
+  
+  <g>
+    <path d="M120 232c-15-10-32-11-45-5v34c13-6 30-5 45 5 15-10 32-11 45-5v-34c-13-6-30-5-45 5z" fill="#4B3399" />
+    <path d="M120 238c-13-9-28-10-39-4v27c11-5 26-4 39 4 13-8 28-9 39-4v-27c-11-6-26-5-39 4z" fill="#FFFFFF" />
+    <path d="M92 242c6-2 12-2 17 0M92 250c6-2 12-2 17 0M131 242c5-2 11-2 17 0M131 250c5-2 11-2 17 0" fill="none" stroke="#B9B4D8" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M120 238v27" stroke="#6C50CD" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+    <path d="M120 244l1.6 3.6 3.9.5-2.9 2.7.8 3.9-3.4-1.9-3.4 1.9.8-3.9-2.9-2.7 3.9-.5z" fill="#FFB340" />
+  </g>
+  
+    <circle cx="74" cy="258" r="8.5" fill="#E6AC82" />
+    <circle cx="166" cy="258" r="8.5" fill="#E6AC82" />
+  <circle cx="60" cy="116" r="12" fill="#E6AC82" />
+  <circle cx="180" cy="116" r="12" fill="#E6AC82" />
+  <ellipse cx="120" cy="112" rx="60" ry="63" fill="#E6AC82" />
+  <path d="M60 116c-4-46 24-78 60-78s64 32 60 78c-9-15-19-25-33-30-16 6-38 6-54 0-14 5-24 15-33 30z" fill="#2C2635" />
+  <path d="M61 112c-1-6 0-12 2-17M179 112c1-6 0-12-2-17" fill="none" stroke="#8C8C9A" stroke-width="5" stroke-linecap="round" />
+  
+  <path d="M80 88c6-3 12-3 18-1" fill="none" stroke="#2C2635" stroke-width="4" stroke-linecap="round" />
+  <path d="M142 87c6-2 12-2 18 1" fill="none" stroke="#2C2635" stroke-width="4" stroke-linecap="round" />
+
+  
+  <g fill="#FFFFFF" fill-opacity="0.22" stroke="#2B2B3D" stroke-width="5">
+    <rect x="74" y="96" width="37" height="31" rx="14" />
+    <rect x="131" y="96" width="37" height="31" rx="14" />
+  </g>
+  <path d="M111 111h20" stroke="#2B2B3D" stroke-width="4" stroke-linecap="round" />
+  <path d="M74 109H62M168 109h12" stroke="#2B2B3D" stroke-width="4" stroke-linecap="round" />
+
+  
+  <circle cx="93" cy="111" r="5" fill="#24243E" />
+  <circle cx="149" cy="111" r="5" fill="#24243E" />
+  <circle cx="94.5" cy="109.5" r="1.5" fill="#FFFFFF" />
+  <circle cx="150.5" cy="109.5" r="1.5" fill="#FFFFFF" />
+
+  <path d="M120 118c-3 10-7 15-1 18 4 2 9 0 9-4" fill="none" stroke="#C98A62" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M94 143c9-7 19-7 26 0 7-7 17-7 26 0 2 9-9 14-26 14s-28-5-26-14z" fill="#332B22" />
+  
+        <path d="M105 162c8 6 24 6 32 0" fill="none" stroke="#7A3B2E" stroke-width="4" stroke-linecap="round" />
+      
+  <ellipse cx="79" cy="132" rx="9" ry="5" fill="#E28B72" opacity="0.35" />
+  <ellipse cx="161" cy="132" rx="9" ry="5" fill="#E28B72" opacity="0.35" />
+  
+        <path d="M194 60l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z" fill="#FFB340" opacity="0.85" />
+      
+</svg>

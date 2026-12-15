@@ -1,0 +1,204 @@
+/**
+ * GyaniChacha design tokens (provisional brand system).
+ *
+ * These values are the single source of truth for colour, typography,
+ * spacing, radius, elevation and motion. Tailwind CSS 4 reads this `@theme`
+ * block and generates utilities such as `bg-canvas` and `font-display`.
+ *
+ * Brand direction is provisional until the product owner approves it. Contrast
+ * values were chosen so body text, buttons and focus indicators meet WCAG 2.2
+ * AA at their intended sizes.
+ */
+
+@theme {
+  /* Typography ---------------------------------------------------------- */
+  --font-sans:
+    "Inter Variable", "Noto Sans Devanagari Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display:
+    "Plus Jakarta Sans Variable", "Noto Sans Devanagari Variable", "Inter Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+
+  /* Core semantic palette --------------------------------------------- */
+  --color-canvas: #fffaf2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f0e4;
+  --color-surface-raised: #ffffff;
+  --color-ink: #24243e;
+  --color-ink-soft: #3b3b57;
+  --color-muted: #5b5b73;
+  --color-border: #e7dfd2;
+  --color-border-strong: #d3c8b7;
+
+  --color-brand: #6c50cd;
+  --color-brand-strong: #4b3399;
+  --color-brand-soft: #efeafb;
+  --color-on-brand: #ffffff;
+
+  --color-accent: #ffb340;
+  --color-accent-strong: #8a5300;
+  --color-accent-soft: #fff1d6;
+  --color-on-accent: #3a2500;
+
+  --color-success: #157a68;
+  --color-success-soft: #e2f5f0;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fff1d6;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  --color-focus: #4b3399;
+  --color-highlight: #ffe9b8;
+
+  /* Fixed chart accents (used with text labels, never colour alone) ---- */
+  --color-chart-1: #6c50cd;
+  --color-chart-2: #157a68;
+  --color-chart-3: #b26a00;
+  --color-chart-4: #2f6fba;
+
+  /* Radius ------------------------------------------------------------- */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Elevation ---------------------------------------------------------- */
+  --shadow-card: 0 1px 2px rgb(36 36 62 / 0.06), 0 12px 32px -18px rgb(36 36 62 / 0.28);
+  --shadow-raised: 0 2px 4px rgb(36 36 62 / 0.06), 0 24px 48px -24px rgb(36 36 62 / 0.32);
+  --shadow-focus: 0 0 0 4px rgb(108 80 205 / 0.24);
+
+  /* Motion ------------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-quick: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
+  --animate-rise: rise var(--duration-slow) var(--ease-out-soft) both;
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-out-soft) both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-pop: pop var(--duration-base) var(--ease-spring) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/**
+ * Age-adaptive theme overrides.
+ *
+ * These only re-map semantic tokens. Layout, density and interaction patterns
+ * are selected through the typed theme configuration, so a theme is never just
+ * a colour swap.
+ *
+ * Little Explorers — soft sky, peach and cream, roomy and friendly.
+ */
+.theme-little-explorers {
+  --color-brand: #2f7fb8;
+  --color-brand-strong: #1d5f8c;
+  --color-brand-soft: #e7f3fb;
+  --color-accent: #ffa76e;
+  --color-accent-strong: #8f3c06;
+  --color-accent-soft: #fff0e4;
+  --color-canvas: #fff9f0;
+  --color-surface-muted: #eef7fc;
+  --color-border: #e6e0d5;
+  --color-chart-1: #2f7fb8;
+  --color-chart-2: #c9762d;
+  --color-chart-3: #3f9d7b;
+  --radius-card: 1.5rem;
+  --radius-lg: 1.25rem;
+}
+
+/* Young Explorers — emerald, ocean and amber, adventurous but calm. */
+.theme-young-explorers {
+  --color-brand: #1a7f65;
+  --color-brand-strong: #0f5b48;
+  --color-brand-soft: #e2f5ee;
+  --color-accent: #f0b429;
+  --color-accent-strong: #7a5000;
+  --color-accent-soft: #fff4d6;
+  --color-canvas: #f6fbf8;
+  --color-surface-muted: #eaf5f0;
+  --color-border: #dce8e2;
+  --color-chart-1: #1a7f65;
+  --color-chart-2: #24688f;
+  --color-chart-3: #b47a08;
+  --radius-card: 1.25rem;
+}
+
+/* Knowledge Champions — royal purple and indigo, modern and focused. */
+.theme-knowledge-champions {
+  --color-brand: #5b3fbf;
+  --color-brand-strong: #3d2a87;
+  --color-brand-soft: #ebe7fb;
+  --color-accent: #ffb340;
+  --color-accent-strong: #7a4a00;
+  --color-accent-soft: #fff1d6;
+  --color-canvas: #f6f6fb;
+  --color-surface-muted: #efeff8;
+  --color-border: #e0dfed;
+  --color-chart-1: #5b3fbf;
+  --color-chart-2: #2d6bff;
+  --color-chart-3: #b26a00;
+  --radius-card: 1rem;
+}
+
+/* Future Achievers — navy and muted blue, an academic workspace. */
+.theme-future-achievers {
+  --color-brand: #2b3f6b;
+  --color-brand-strong: #1b2a4a;
+  --color-brand-soft: #e8ecf5;
+  --color-accent: #ffb340;
+  --color-accent-strong: #6f4400;
+  --color-accent-soft: #fff2d9;
+  --color-canvas: #f5f7fb;
+  --color-surface-muted: #eef1f7;
+  --color-border: #dfe4ee;
+  --color-chart-1: #2b3f6b;
+  --color-chart-2: #2f6fba;
+  --color-chart-3: #8a5300;
+  --radius-card: 0.75rem;
+  --radius-lg: 0.875rem;
+}

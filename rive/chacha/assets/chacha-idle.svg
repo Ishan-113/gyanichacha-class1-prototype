@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320">
+  <!-- Canonical idle-pose snapshot of src/components/character/ChachaMascot.tsx
+       (Identity Lock: cream kurta, navy Nehru waistcoat, salt-and-pepper hair,
+       rectangular navy spectacles, thick curled moustache). Source for
+       `rive svg` conversion; the React component remains authoritative. -->
+  <path d="M140 26c-50 0-84 32-88 84-2 24 3 44 10 58 6-34 14-56 30-72 14-10 32-14 52-14s38 4 52 14c16 16 24 38 30 72 7-14 12-34 10-58C224 58 190 26 140 26Z" fill="#3B4157" stroke="#22304F" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#CBD0DC" stroke-width="5" stroke-linecap="round">
+    <path d="M84 64c21-18 51-24 78-18"/>
+    <path d="M76 94c16-26 42-36 70-34"/>
+    <path d="M196 64c-21-18-51-24-78-18"/>
+    <path d="M204 94c-16-26-42-36-70-34"/>
+  </g>
+  <ellipse cx="64" cy="150" rx="13" ry="19" fill="#F4BC8C" stroke="#22304F" stroke-width="4"/>
+  <ellipse cx="216" cy="150" rx="13" ry="19" fill="#F4BC8C" stroke="#22304F" stroke-width="4"/>
+  <rect x="121" y="198" width="38" height="36" fill="#E8A878" stroke="#22304F" stroke-width="4"/>
+  <path d="M52 320c4-48 20-80 52-92 18-7 54-7 72 0 32 12 48 44 52 92Z" fill="#FFF3D9" stroke="#22304F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M104 228c-16 10-28 40-30 92h54c-4-32-10-65-24-92Z" fill="#26305C" stroke="#22304F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M176 228c16 10 28 40 30 92h-54c4-32 10-65 24-92Z" fill="#26305C" stroke="#22304F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M118 224c12 10 32 10 44 0l-4 15c-12 7-24 7-36 0Z" fill="#26305C" stroke="#22304F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M140 242v78" stroke="#22304F" stroke-width="3"/>
+  <circle cx="140" cy="262" r="4" fill="#FFB340" stroke="#22304F" stroke-width="2"/>
+  <circle cx="140" cy="284" r="4" fill="#FFB340" stroke="#22304F" stroke-width="2"/>
+  <circle cx="140" cy="306" r="4" fill="#FFB340" stroke="#22304F" stroke-width="2"/>
+  <rect x="176" y="254" width="7" height="22" rx="3" fill="#FFB340" stroke="#22304F" stroke-width="2" transform="rotate(18 179 265)"/>
+  <g>
+    <path d="M64 266c-14 18-20 34-20 52" fill="none" stroke="#22304F" stroke-width="31" stroke-linecap="round"/>
+    <path d="M64 266c-14 18-20 34-20 52" fill="none" stroke="#FFF3D9" stroke-width="22" stroke-linecap="round"/>
+    <path d="M216 266c14 18 20 34 20 52" fill="none" stroke="#22304F" stroke-width="31" stroke-linecap="round"/>
+    <path d="M216 266c14 18 20 34 20 52" fill="none" stroke="#FFF3D9" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="43" cy="318" r="15" fill="#F4BC8C" stroke="#22304F" stroke-width="4"/>
+    <circle cx="237" cy="318" r="15" fill="#F4BC8C" stroke="#22304F" stroke-width="4"/>
+  </g>
+  <path d="M140 50c-42 0-70 32-70 82 0 44 26 84 70 86 44-2 70-42 70-86 0-50-28-82-70-82Z" fill="#F4BC8C" stroke="#22304F" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="174" rx="10" ry="6" fill="#E8836B" opacity="0.35"/>
+  <ellipse cx="192" cy="174" rx="10" ry="6" fill="#E8836B" opacity="0.35"/>
+  <g fill="none" stroke="#2B2B3D" stroke-width="7" stroke-linecap="round">
+    <path d="M84 106c12-8 32-8 44-2"/>
+    <path d="M152 104c12-6 32-6 44 2"/>
+  </g>
+  <g fill="rgba(255,255,255,0.16)" stroke="#22304F" stroke-width="6">
+    <rect x="82" y="116" width="50" height="38" rx="9"/>
+    <rect x="148" y="116" width="50" height="38" rx="9"/>
+  </g>
+  <path d="M132 130c4-4 12-4 16 0" fill="none" stroke="#22304F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M82 128L72 125M198 128l10-3" stroke="#22304F" stroke-width="6" stroke-linecap="round"/>
+  <g>
+    <circle cx="107" cy="136" r="6" fill="#22304F"/>
+    <circle cx="173" cy="136" r="6" fill="#22304F"/>
+    <circle cx="109" cy="133" r="2.1" fill="#FFFFFF"/>
+    <circle cx="175" cy="133" r="2.1" fill="#FFFFFF"/>
+  </g>
+  <path d="M141 148c-3 14-7 22-1 26 5 3 11 1 12-3" fill="none" stroke="#CE8654" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#342B33" stroke="#22304F" stroke-width="3" stroke-linejoin="round">
+    <path d="M140 180C128 171 108 170 95 177c-12 6-15 16-6 22 10 6 26 2 39-5 6-3 18-3 24 0 13 7 29 11 39 5 9-6 6-16-6-22-13-7-33-6-45 3Z"/>
+    <circle cx="88" cy="197" r="6"/>
+    <circle cx="192" cy="197" r="6"/>
+  </g>
+  <path d="M124 206c8 8 24 8 32 0" fill="none" stroke="#22304F" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

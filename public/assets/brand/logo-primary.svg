@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" width="340" height="72" role="img" aria-label="GyaniChacha">
+  <g transform="translate(0,4)">
+  <rect width="64" height="64" rx="18" fill="#6C50CD" />
+  <path d="M32 16.5l2.6 7.1 7.4 2.6-7.4 2.6L32 36l-2.6-7.2-7.4-2.6 7.4-2.6z" fill="#FFB340" />
+  <path d="M14 27.5c6-3.2 12.4-3.2 18 0.6v20.4c-5.6-3.6-12-3.6-18-0.6z" fill="#FFFAF2" />
+  <path d="M50 27.5c-6-3.2-12.4-3.2-18 0.6v20.4c5.6-3.6 12-3.6 18-0.6z" fill="#FFFFFF" />
+  <path d="M32 29.2v19.3" stroke="#4B3399" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+</g>
+  <text x="84" y="46" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="32" font-weight="800" letter-spacing="-1.2">
+    <tspan fill="#4B3399">Gyani</tspan><tspan fill="#24243E">Chacha</tspan>
+  </text>
+  <text x="86" y="64" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#5B5B73">HAR CLASS KA SMART LEARNING PARTNER</text>
+</svg>

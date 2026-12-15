@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="GyaniChacha brand icon">
+  <rect width="64" height="64" rx="18" fill="#6C50CD" />
+  <path d="M32 16.5l2.6 7.1 7.4 2.6-7.4 2.6L32 36l-2.6-7.2-7.4-2.6 7.4-2.6z" fill="#FFB340" />
+  <path d="M14 27.5c6-3.2 12.4-3.2 18 0.6v20.4c-5.6-3.6-12-3.6-18-0.6z" fill="#FFFAF2" />
+  <path d="M50 27.5c-6-3.2-12.4-3.2-18 0.6v20.4c5.6-3.6 12-3.6 18-0.6z" fill="#FFFFFF" />
+  <path d="M32 29.2v19.3" stroke="#4B3399" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+</svg>
