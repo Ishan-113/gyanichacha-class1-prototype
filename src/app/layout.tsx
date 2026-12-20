@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GyaniChacha — Math Adventure | Class 1 Prototype",
+  title: "GyaniChacha | Class 1 Learning Prototype",
   description:
-    "A voice-first, gamified Math Adventure prototype for Class 1: count with GyaniChacha, explore numbers, and discover 2 × 2 — by speaking or tapping.",
+    "Learn maths, English, Hindi and the world around us with GyaniChacha. Listen, tap and practise at your own pace.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

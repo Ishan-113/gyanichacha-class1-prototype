@@ -11,7 +11,7 @@ export const ENGLISH_STRINGS = {
   topicsHeading: "In this adventure you will:",
   startButton: "Start English Adventure",
   howToTap: "Tap pictures and letters to play and answer.",
-  howToListen: "Tap Listen to hear Chacha say it aloud.",
+  howToListen: "Tap Listen to hear Polly say it aloud.",
   howToSafe: "No timers and no losing points. Mistakes help us learn together!",
   completionTitle: "You did it, reader!",
   completionBody:

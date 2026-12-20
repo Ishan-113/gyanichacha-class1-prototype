@@ -1,5 +1,6 @@
 import type {
   ActivityVisualJoin,
+  ActivityVisualPattern,
   ActivityVisualShapes,
   ActivityVisualTakeAway,
   ShapeKind,
@@ -22,6 +23,35 @@ export function answerForShapesVisual(
   visual: Pick<ActivityVisualShapes, "shapes" | "targets">,
 ): number {
   return countTargetShapes(visual.shapes, visual.targets);
+}
+
+/**
+ * Next shape in a repeating pattern such as circle, square, circle, square.
+ * A pattern only counts when a smaller repeating unit explains every shown
+ * unit; otherwise there is no safe prediction and `null` is returned.
+ */
+export function nextPatternShape(
+  sequence: readonly ShapeKind[],
+): ShapeKind | null {
+  if (sequence.length < 2) return null;
+  // A unit can be shorter than the shown run (e.g. circle, square, circle).
+  for (let period = 1; period < sequence.length; period += 1) {
+    let repeats = true;
+    for (let index = 0; index < sequence.length; index += 1) {
+      if (sequence[index] !== sequence[index % period]) {
+        repeats = false;
+        break;
+      }
+    }
+    if (repeats) return sequence[sequence.length % period] ?? null;
+  }
+  return null;
+}
+
+export function answerForPatternVisual(
+  visual: Pick<ActivityVisualPattern, "sequence">,
+): ShapeKind | null {
+  return nextPatternShape(visual.sequence);
 }
 
 export function joinTotal(

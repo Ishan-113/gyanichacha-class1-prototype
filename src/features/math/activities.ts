@@ -22,6 +22,7 @@ import type { LearningActivity } from "@/types/game";
 export const MATH_ACTIVITIES: readonly LearningActivity[] = [
   {
     id: "math-chacha-garden-count",
+    interactionStartsAtStep: 1,
     subject: "Math",
     topicId: "counting",
     phase: "teach",
@@ -31,8 +32,8 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     introLine:
       "Good morning! I'm GyaniChacha. In my garden, four shiny apples are smiling on the tree. Today we learn counting together!",
     teachSteps: [
-      "Good morning! I'm GyaniChacha. Four shiny apples are smiling on my tree. Today we learn counting — how to know how many things there are.",
-      "Here is the counting secret: touch each apple once and say one number word for each touch. Then no apple is skipped, and none is counted twice.",
+      "Good morning! Let's count some apples together. Today we'll learn how to tell how many things there are.",
+      "Tap each apple once. Say one number each time you tap. Ready? Let’s count together.",
       "Tap with me: one apple — one! Two apples — two! Three apples — three! Four apples — four! The last number we say tells us how many there are. Four apples!",
     ],
     questionText: "Let's count the apples together",
@@ -49,6 +50,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
   },
   {
     id: "math-counting-garden",
+    interactionStartsAtStep: 1,
     subject: "Math",
     topicId: "counting",
     phase: "explore",
@@ -58,7 +60,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     introLine:
       "Twinkle, twinkle! Evening has come to the garden, and the stars are playing hide-and-seek. Let's collect them one by one!",
     teachSteps: [
-      "Twinkle, twinkle! The stars are playing hide-and-seek in the evening garden. Your job: collect every star, one by one.",
+      "Look up! The stars are playing hide-and-seek in the evening garden. First, let us look at them together.",
       "Tap a star to collect it — it gets the number one. Tap the next star — number two. Keep going slowly, one tap, one number.",
       "Did any star hide without a number? Collect them all! When every star is collected, the last number you said tells you how many stars there are.",
     ],
@@ -82,13 +84,11 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     stopLabel: "Stop 3",
     title: "Friendly Check: Counting",
     locationName: "Picnic Basket",
-    introLine:
-      "Friendly check time — no worry at all! Six apples are hiding in the picnic basket, mixed with other things. Find every apple!",
+    introLine: "Some apples are hiding in the picnic basket. Tap each apple you see.",
     questionText: "Find every apple hiding in the basket!",
-    questionSpoken:
-      "Friendly check! Find every apple hiding in the picnic basket.",
-    correctAnswer: "found",
-    options: ["found", "6", "5"],
+    questionSpoken: "Find the apples in the picnic basket. Tap each apple you see.",
+    correctAnswer: "6",
+    options: ["5", "7", "6", "4"],
     xpReward: 10,
     visual: {
       type: "find-scene",
@@ -105,13 +105,14 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       ],
       targetIds: ["apple-1", "apple-2", "apple-3", "apple-4", "apple-5", "apple-6"],
     },
-    hintLine: "Take your time. Find every apple slowly.",
+    hintLine: "Take your time. Count the apples you found again.",
     successLine:
       "Counting check complete! You found and counted six apples hiding in the basket!",
     nextLine: "Now tiptoe to the Number Bridge!",
   },
   {
     id: "math-number-bridge",
+    interactionStartsAtStep: 2,
     subject: "Math",
     topicId: "number-order",
     phase: "teach",
@@ -123,7 +124,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     teachSteps: [
       "Tiptoe, tiptoe! Numbers stand in order on the bridge, like steps of a ladder: six, seven, then… oh! One step is hiding behind a leaf.",
       "Here is the secret: numbers always stand in the same order. Every number knows exactly which number comes just before it and just after it.",
-      "Say the steps with me: six, seven… what comes after seven? Eight! Then nine. The hidden step is eight — six, seven, eight, nine!",
+      "Tap the hidden step. Does the number fit between seven and nine? Say the steps with me: six, seven, eight, nine!",
     ],
     questionText: "Let's put the numbers in order",
     questionSpoken: "Say the numbers in order with Chacha and find the hidden step.",
@@ -184,6 +185,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
   },
   {
     id: "math-more-apples",
+    interactionStartsAtStep: 1,
     subject: "Math",
     topicId: "comparing",
     phase: "teach",
@@ -194,7 +196,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       "Chacha picked apples from two trees. Tree One gave a small basket, and Tree Two gave a big basket. Today we learn comparing: which basket has more?",
     teachSteps: [
       "Chacha picked apples from two trees. Tree One gave a small basket, and Tree Two gave a big basket. Today we learn comparing — finding which group has more.",
-      "To compare fairly, count BOTH groups first. The group whose last counting number is bigger has more. Looking can trick us — counting never lies!",
+      "Tap the apples to count BOTH groups first. The group whose last counting number is bigger has more. Looking can trick us — counting never lies!",
       "Count with me. Tree One's basket: one, two, three — three apples. Tree Two's basket: one, two, three, four, five, six — six apples. Six is bigger than three, so Tree Two's basket has more!",
     ],
     questionText: "Let's see which basket has more",
@@ -230,7 +232,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       "I have two baskets of star stickers for good work. One basket is stuffed full, and the other is nearly empty. Count both baskets — the smaller number means fewer!",
     questionText: "Which basket has fewer stickers? How many stickers are in that basket?",
     questionSpoken:
-      "Which basket has fewer stickers? Count both baskets, then say how many stickers are in the basket with fewer, or tap it.",
+      "Count the stickers in both baskets. Which basket has fewer? Say how many stickers are in that basket, or tap the number.",
     correctAnswer: "4",
     options: ["4", "7", "5", "3"],
     xpReward: 10,
@@ -247,7 +249,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     hintLine:
       "Count the first basket: one, two, three, four, five, six, seven. Now the second: one, two, three, four. Four is smaller than seven — the second basket has fewer!",
     successLine:
-      "Sharp eyes! The second basket has fewer — four stickers is smaller than seven.",
+      "Well spotted! The second basket has four stickers. Four is less than seven.",
     nextLine: "Last one: are two baskets ever exactly the same?",
   },
   {
@@ -262,7 +264,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       "Chacha packed lunch for two friends — Leela and Arjun. Each lunch basket should have exactly the same number of apples, so nobody feels sad. Count both baskets and see!",
     questionText: "Are the two baskets the same? How many apples are in each basket?",
     questionSpoken:
-      "Are the two baskets the same? Count both baskets, then say how many apples are in each basket, or tap it.",
+      "Count the apples in both baskets. Do they have the same number? Say how many apples are in each basket, or tap the number.",
     correctAnswer: "5",
     options: ["5", "4", "6", "3"],
     xpReward: 10,
@@ -278,11 +280,12 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     },
     hintLine: "Take your time. Count both baskets again, slowly.",
     successLine:
-      "Comparing complete! Perfect fairness, friend — both baskets have five apples, exactly the same. You count both groups before choosing!",
+      "Comparing complete! Perfect fairness, friend — both baskets have five apples, exactly the same. You counted both groups before choosing!",
     nextLine: "Equal baskets packed! Now — shapes are hiding everywhere!",
   },
   {
     id: "math-shapes-circles-squares",
+    interactionStartsAtStep: 2,
     subject: "Math",
     topicId: "shapes",
     phase: "teach",
@@ -292,9 +295,9 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     introLine:
       "Look around with Chacha's detective eyes! Today we learn shapes — shapes hide in everything around us.",
     teachSteps: [
-      "Look around with Chacha's detective eyes! A bangle is round — a circle, with no corners. A kitchen tile is boxy — a square, with four equal sides.",
-      "Detective trick: run your finger along the edge. Circles are smooth and round. Squares are boxy. Triangles end in a point, and rectangles are long and flat.",
-      "Let's hunt! Tap only the round circles and boxy squares: one, two, three, four, five! Skip the pointy triangles and long rectangles. Listen to the pattern: circle, square, circle, square…",
+      "Look closely at these shapes! A bangle is round — a circle, with no corners. A kitchen tile is boxy — a square, with four equal sides.",
+      "Detective trick: run your finger along the edge. Circles are smooth and round. A square has four equal sides. A triangle has three sides. This rectangle has two longer sides and two shorter sides.",
+      "Let's hunt! Tap each circle and square to count it. Leave the triangles and rectangles where they are.",
     ],
     questionText: "Let's spot the circles and squares",
     questionSpoken: "Look carefully with Chacha and tap only the circles and squares.",
@@ -324,7 +327,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       "My kite is a triangle — see its three pointy corners? A door is a rectangle — long and flat, like a book. Look carefully and count only the triangles and rectangles hiding here.",
     questionText: "How many triangles and rectangles are there altogether?",
     questionSpoken:
-      "How many triangles and rectangles are there altogether? Look carefully, count only triangles and rectangles, then say the number or tap it.",
+      "How many triangles and rectangles are there altogether? Count only the triangles and rectangles. Say the total or tap the number.",
     correctAnswer: "6",
     options: ["5", "6", "7", "4"],
     xpReward: 10,
@@ -345,28 +348,29 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     topicId: "shapes",
     phase: "assess",
     stopLabel: "Stop 12",
-    title: "Friendly Check: Squares",
-    locationName: "Sandwich Picnic",
+    title: "Friendly Check: Shape Patterns",
+    locationName: "Pattern Picnic",
     introLine:
-      "Friendly check in the shape garden — no worry, just look carefully! Our sandwich boxes are squares. Can you find every square hiding at the picnic?",
-    questionText: "How many squares are there?",
+      "Friendly check at the pattern picnic — no worry, just look carefully! The picnic shapes are marching in a repeating pattern. Watch how they line up and tell me which shape comes next!",
+    questionText: "Which shape comes next in the pattern?",
     questionSpoken:
-      "How many squares are there? Look carefully and count only the squares, then say the number or tap it.",
-    correctAnswer: "3",
-    options: ["2", "3", "4", "5"],
+      "Look at this pattern: circle, square, circle, square. Tap the shape that comes next.",
+    correctAnswer: "circle",
+    options: ["circle", "square", "triangle", "rectangle"],
     xpReward: 10,
     visual: {
-      type: "shapes",
-      shapes: ["square", "circle", "triangle", "square", "rectangle", "circle", "square", "rectangle"],
-      targets: ["square"],
+      type: "pattern",
+      sequence: ["circle", "square", "circle", "square"],
+      choices: ["circle", "square", "triangle", "rectangle"],
     },
-    hintLine: "Take your time. Count only the boxy squares.",
+    hintLine: "Take your time. Look at the repeating pattern again.",
     successLine:
-      "Shapes check complete! Three squares at the picnic — you found them by looking. Circles, squares, triangles, rectangles: shape detective!",
+      "Pattern check complete! Circle, square, circle, square… next comes circle! You spotted the repeating part and kept the pattern going.",
     nextLine: "Now to the orchard — groups are waiting to be joined!",
   },
   {
     id: "math-little-orchard",
+    interactionStartsAtStep: 2,
     subject: "Math",
     topicId: "addition",
     phase: "teach",
@@ -377,7 +381,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     teachSteps: [
       "See my orchard? Apples sit in little groups — two apples here, and two more apples there. Today we learn joining: putting groups together.",
       "When we join groups, nobody disappears — every apple still counts! We count the first group, then keep counting the second group.",
-      "Tap with me: first group — one, two. Second group — three, four! Two apples joined with two more apples make four apples altogether.",
+      "Count the apples in each basket. Then tap Put together. Now count all the apples in one basket.",
     ],
     questionText: "Let's put the groups together",
     questionSpoken: "Count the first group, then the second group, with Chacha.",
@@ -385,11 +389,14 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     options: ["2", "4", "3", "5"],
     xpReward: 10,
     visual: {
-      type: "groups",
+      type: "join",
       objectKind: "apple",
       objectLabel: "apple",
-      groups: 2,
-      perGroup: 2,
+      firstCount: 2,
+      secondCount: 2,
+      firstLabel: "First basket",
+      secondLabel: "Second basket",
+      combinedLabel: "All the apples",
     },
     hintLine: "Count the first group: 1, 2. Now the second group: 3, 4!",
     successLine:
@@ -398,6 +405,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
   },
   {
     id: "math-join-apples",
+    interactionStartsAtStep: 1,
     subject: "Math",
     topicId: "addition",
     phase: "explore",
@@ -409,10 +417,10 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     teachSteps: [
       "Your turn to join, builder! Three apples are in my basket. Plop! Two more apples fell from the tree.",
       "Tap the apples in my basket and count them: one, two, three. Tap the fallen apples: one, two.",
-      "Now slide the groups together and count everybody in the combined group: one, two, three, four, five! Joining groups made a bigger number.",
+      "Tap Put together. Now count all the apples in one basket.",
     ],
     questionText: "Let's join the apple groups",
-    questionSpoken: "Tap both groups, slide them together, and count everyone with Chacha.",
+    questionSpoken: "Count both baskets. Tap Put together, then count all the apples.",
     correctAnswer: "5",
     options: ["5", "4", "6", "3"],
     xpReward: 10,
@@ -427,7 +435,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       combinedLabel: "All apples together",
     },
     hintLine:
-      "Count the first basket: one, two, three. Count the fallen apples: one, two. Now count everyone together: one, two, three, four, five!",
+      "Count the first basket: one, two, three. Count the fallen apples: one, two. Now count all the apples together: one, two, three, four, five!",
     successLine:
       "Joined perfectly! Three apples and two more apples make five altogether.",
     nextLine: "A bigger joining job — can we make nine?",
@@ -444,7 +452,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       "Two sticker baskets for our class wall! The first basket has four star stickers, and the second basket has five more. Join the baskets and count every sticker.",
     questionText: "Four stickers and five more stickers — how many stickers altogether?",
     questionSpoken:
-      "Four stickers and five more stickers — how many stickers altogether? Count both baskets, then say the number or tap it.",
+      "You have four stickers in one basket and five in another. How many stickers are there altogether? Say the total or tap the number.",
     correctAnswer: "9",
     options: ["9", "8", "10", "7"],
     xpReward: 10,
@@ -472,22 +480,21 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     stopLabel: "Stop 16",
     title: "Friendly Check: Joining",
     locationName: "Star Sticker Shop",
-    introLine:
-      "Friendly check in the sticker shop — no worry, just join and build! Two stickers joined with four more stickers. Build the joined group on the ten-frame!",
-    questionText: "Join 2 and 4 stickers — build 6 counters!",
-    questionSpoken:
-      "Join two stickers and four more stickers. Build six counters on the ten-frame.",
+    introLine: "You have two stickers. A friend gives you four more.",
+    questionText: "How many stickers do you have now?",
+    questionSpoken: "You have two stickers and get four more. How many stickers do you have now? Show your answer on the frame, then tap Check.",
     correctAnswer: "6",
     options: ["6", "5", "7", "4"],
     xpReward: 10,
     visual: { type: "ten-frame", target: 6, objectKind: "star" },
-    hintLine: "Take your time. Fill the ten-frame slowly, counting each counter.",
+    hintLine: "Take your time. Count all the stickers together.",
     successLine:
       "Addition check complete! Two joined with four makes six — joining groups makes a bigger number!",
     nextLine: "Joining done! Now some apples will roll away…",
   },
   {
     id: "math-takeaway-apples",
+    interactionStartsAtStep: 2,
     subject: "Math",
     topicId: "subtraction",
     phase: "teach",
@@ -499,7 +506,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     teachSteps: [
       "Six shiny apples were resting under my tree. Plop, plop! Two apples rolled away down the hill. Today we learn taking away.",
       "Taking away means some objects leave the group, so fewer remain. We start with six, two go away, and we count only the apples that stayed.",
-      "Count the apples that are left with me: one, two, three, four! Six apples, take away two, leaves four apples. Taking away leaves a smaller number.",
+      "Tap the apples that are left and count with me: one, two, three, four! When we take two apples away from six, four apples are left. Taking away leaves a smaller number.",
     ],
     questionText: "Let's see which apples are left",
     questionSpoken: "Count only the apples that stayed, with Chacha.",
@@ -551,7 +558,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     hintLine:
       "Count only the stickers still on the wall: one, two, three, four, five. Nine take away four leaves five stickers.",
     successLine:
-      "Five stickers left shining! Sharing four from nine leaves five.",
+      "Five stickers left shining! If you give away four of your nine stickers, you have five left.",
     nextLine: "Time to revise everything — like a treasure hunt!",
   },
   {
@@ -562,16 +569,14 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
     stopLabel: "Stop 19",
     title: "Friendly Check: Taking Away",
     locationName: "Apple Plate",
-    introLine:
-      "Friendly check at the apple plate — take a deep breath! Seven apples sat on the plate. Chacha took three apples for our picnic. Build the apples that are left!",
-    questionText: "Seven take away three — build the 4 apples left!",
-    questionSpoken:
-      "Seven apples take away three leaves four. Build four counters on the ten-frame.",
+    introLine: "Seven apples are on a plate. You take three for a picnic.",
+    questionText: "How many apples are left?",
+    questionSpoken: "You have seven apples and take three away. How many apples are left? Show your answer on the frame, then tap Check.",
     correctAnswer: "4",
     options: ["4", "3", "5", "7"],
     xpReward: 10,
     visual: { type: "ten-frame", target: 4, objectKind: "apple" },
-    hintLine: "Take your time. Build the apples still on the plate, one by one.",
+    hintLine: "Take your time. Count only the apples left on the plate.",
     successLine:
       "Subtraction check complete! Seven take away three leaves four — taking away leaves a smaller number!",
     nextLine: "Time to revise everything — like a treasure hunt!",
@@ -611,7 +616,7 @@ export const MATH_ACTIVITIES: readonly LearningActivity[] = [
       "Friendly check time — no worry at all, just show Chacha what you know! Eight apples sat on a plate. Naughty monkeys took three apples away. Count the apples still on the plate!",
     questionText: "Eight apples were on the plate. Monkeys took three. How many apples are left?",
     questionSpoken:
-      "Eight apples were on the plate. Monkeys took three. How many apples are left? Count the apples on the plate, then say the number or tap it.",
+      "Eight apples were on the plate. Monkeys took three. How many apples are left? Count the apples still on the plate. Say the total or tap the number.",
     correctAnswer: "5",
     options: ["5", "3", "6", "8"],
     xpReward: 10,

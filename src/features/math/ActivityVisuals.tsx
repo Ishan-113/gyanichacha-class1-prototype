@@ -8,6 +8,7 @@ import type {
   ActivityVisualExperiment,
   ActivityVisualFindScene,
   ActivityVisualMemoryMatch,
+  ActivityVisualPattern,
   ActivityVisualTenFrame,
   ActivityVisualJoin,
   ActivityVisualLetterChoice,
@@ -26,8 +27,8 @@ import type {
   ShapeKind,
 } from "@/types/game";
 import { cn } from "@/lib/utils";
+import { answerForPatternVisual, answerForShapesVisual } from "./operations";
 import {
-  allGroupsComplete,
   bothGroupsComplete,
   countingComplete,
 } from "./visualCompletion";
@@ -449,9 +450,11 @@ interface CountableProps {
   readonly objectKind: "apple" | "star" | ShapeKind;
   readonly countNumber: number | undefined;
   readonly onCount: (index: number) => void;
+  readonly actionLabel?: string;
+  readonly skipped?: boolean;
 }
 
-function CountableObject({ index, label, objectKind, countNumber, onCount }: CountableProps) {
+function CountableObject({ index, label, objectKind, countNumber, onCount, actionLabel = "Tap to count it", skipped }: CountableProps) {
   const counted = countNumber !== undefined;
   return (
     <button
@@ -461,12 +464,13 @@ function CountableObject({ index, label, objectKind, countNumber, onCount }: Cou
       aria-label={
         counted
           ? `${label} number ${countNumber}`
-          : `${label}. Tap to count it`
+          : `${label}. ${actionLabel}`
       }
       className={cn(
         "relative flex size-16 items-center justify-center rounded-full bg-surface shadow-card transition-transform sm:size-20",
         "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-focus",
         counted && "bg-brand-soft ring-2 ring-brand/40",
+        skipped && "ring-2 ring-warning/70",
       )}
     >
       {objectKind === "apple" || objectKind === "star" ? (
@@ -509,8 +513,14 @@ export function ActivityVisuals({
   visual,
   onChoice,
   onComplete,
+  onSpeakForm,
+  answerLocked,
+  hideFindCount,
 }: {
   readonly visual: ActivityVisual;
+  readonly answerLocked?: boolean;
+  readonly hideFindCount?: boolean;
+  readonly onSpeakForm?: (text: string) => void;
   /** Choice callback for English interaction visuals; tap = answer. */
   readonly onChoice?: (value: string) => void;
   /** Completion callback for Maths teach visuals; finished manipulating = signal. */
@@ -532,6 +542,10 @@ export function ActivityVisuals({
     return <ShapesRow visual={visual} onComplete={onComplete} />;
   }
 
+  if (visual.type === "pattern") {
+    return <PatternRow visual={visual} onChoice={onChoice} onComplete={onComplete} />;
+  }
+
   if (visual.type === "join") {
     return <JoinGroups visual={visual} onComplete={onComplete} />;
   }
@@ -541,11 +555,11 @@ export function ActivityVisuals({
   }
 
   if (visual.type === "picture-choice") {
-    return <PictureChoice visual={visual} onChoice={onChoice} onComplete={onComplete} />;
+    return <PictureChoice visual={visual} onChoice={onChoice} onSpeak={onSpeakForm} onComplete={onComplete} />;
   }
 
   if (visual.type === "letter-choice") {
-    return <LetterChoice visual={visual} onChoice={onChoice} onComplete={onComplete} />;
+    return <LetterChoice visual={visual} onChoice={onChoice} onSpeak={onSpeakForm} onComplete={onComplete} />;
   }
 
   if (visual.type === "letter-match") {
@@ -561,7 +575,7 @@ export function ActivityVisuals({
   }
 
   if (visual.type === "story-scene") {
-    return <StoryScene visual={visual} onComplete={onComplete} />;
+    return <StoryScene visual={visual} onSpeak={onSpeakForm} onComplete={onComplete} />;
   }
 
   if (visual.type === "picture-match") {
@@ -581,7 +595,7 @@ export function ActivityVisuals({
   }
 
   if (visual.type === "letter-forms") {
-    return <LetterForms visual={visual} onChoice={onChoice} />;
+    return <LetterForms visual={visual} onChoice={onChoice} onSpeakForm={onSpeakForm} />;
   }
 
   if (visual.type === "memory-match") {
@@ -589,7 +603,7 @@ export function ActivityVisuals({
   }
 
   if (visual.type === "find-scene") {
-    return <FindScene visual={visual} onChoice={onChoice} />;
+    return <FindScene visual={visual} onChoice={onChoice} hideCount={hideFindCount} />;
   }
 
   if (visual.type === "experiment") {
@@ -597,7 +611,7 @@ export function ActivityVisuals({
   }
 
   if (visual.type === "ten-frame") {
-    return <TenFrame visual={visual} onChoice={onChoice} />;
+    return <TenFrame visual={visual} onChoice={onChoice} answerLocked={answerLocked} />;
   }
 
   return <GroupsRow visual={visual} onComplete={onComplete} />;
@@ -770,82 +784,192 @@ function ShapesRow({
   readonly visual: ActivityVisualShapes;
   readonly onComplete?: () => void;
 }) {
-  const { countOf, handleCount } = useCounting(visual.shapes.length);
+  const targetCount = answerForShapesVisual(visual);
+  const { countOf, handleCount } = useCounting(targetCount);
+  const [skippedIndex, setSkippedIndex] = useState<number | null>(null);
+  const targetNames = visual.targets.map((shape) => shape + "s").join(" and ");
   const handleTap = (index: number) => {
-    const alreadyCounted = countOf.has(index);
-    handleCount(index);
-    if (!alreadyCounted && countingComplete(countOf.size + 1, visual.shapes.length)) {
-      onComplete?.();
+    const shape = visual.shapes[index];
+    if (!shape || !visual.targets.includes(shape)) {
+      setSkippedIndex(index);
+      return;
     }
+    setSkippedIndex(null);
+    if (countOf.has(index)) return;
+    handleCount(index);
+    if (countingComplete(countOf.size + 1, targetCount)) onComplete?.();
   };
   return (
-    <div
-      aria-label="A mix of shapes. Tap each shape to count, then choose your answer."
-      className="flex max-w-md flex-wrap items-center justify-center gap-3 sm:gap-4"
-    >
-      {visual.shapes.map((shape, index) => (
-        <CountableObject
-          key={index}
-          index={index}
-          label={`${shape} ${index + 1}`}
-          objectKind={shape}
-          countNumber={countOf.get(index)}
-          onCount={handleTap}
-        />
-      ))}
+    <div className="flex flex-col items-center gap-3">
+      <div role="group" aria-label={"Find the " + targetNames} className="flex max-w-md flex-wrap items-center justify-center gap-3 sm:gap-4">
+        {visual.shapes.map((shape, index) => (
+          <CountableObject
+            key={index}
+            index={index}
+            label={shape + " " + (index + 1)}
+            objectKind={shape}
+            countNumber={countOf.get(index)}
+            onCount={handleTap}
+            actionLabel="Tap to check it"
+            skipped={skippedIndex === index}
+          />
+        ))}
+      </div>
+      <p role="status" className="text-center text-sm font-bold text-muted">
+        {skippedIndex === null ? "Tap only the " + targetNames + "." :
+          "Skip that one. Look for " + targetNames + "."}
+      </p>
     </div>
   );
 }
 
-function JoinGroups({
+const SHAPE_LABELS: Readonly<Record<ShapeKind, string>> = {
+  circle: "Circle",
+  square: "Square",
+  triangle: "Triangle",
+  rectangle: "Rectangle",
+};
+
+/** Shape pattern completion: look at the repeating unit, tap what comes next. */
+function PatternRow({
   visual,
+  onChoice,
   onComplete,
 }: {
+  readonly visual: ActivityVisualPattern;
+  readonly onChoice?: (value: string) => void;
+  readonly onComplete?: () => void;
+}) {
+  const expected = answerForPatternVisual(visual);
+  const [picked, setPicked] = useState<ShapeKind | null>(null);
+  const [solved, setSolved] = useState(false);
+  const teachingMode = !!onComplete;
+
+  const handlePick = (shape: ShapeKind) => {
+    if (solved) return;
+    setPicked(shape);
+    const correct = shape === expected;
+    if (correct) setSolved(true);
+    if (teachingMode) {
+      if (correct) onComplete();
+      return;
+    }
+    onChoice?.(shape);
+  };
+
+  const sequenceNames = visual.sequence
+    .map((shape) => SHAPE_LABELS[shape].toLowerCase())
+    .join(", ");
+
+  return (
+    <div
+      aria-label={`Repeating shape pattern: ${sequenceNames}. Which shape comes next?`}
+      className="flex w-full max-w-xl flex-col items-center gap-5"
+    >
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3" aria-hidden="true">
+        {visual.sequence.map((shape, index) => (
+          <span
+            key={index}
+            className="animate-pop flex size-16 items-center justify-center rounded-2xl border-2 border-border bg-surface shadow-card sm:size-20"
+            style={{ animationDelay: `${index * 70}ms` }}
+          >
+            <ShapeGlyph shape={shape} />
+          </span>
+        ))}
+        <span className="font-display text-2xl font-extrabold text-brand-strong">→</span>
+        <span
+          className={cn(
+            "flex size-16 items-center justify-center rounded-2xl border-4 border-dashed font-display text-3xl font-extrabold sm:size-20",
+            solved
+              ? "animate-pop border-success bg-success-soft text-success"
+              : "animate-pulse border-brand/60 bg-brand-soft text-brand-strong",
+          )}
+        >
+          {solved && expected ? <ShapeGlyph shape={expected} /> : "?"}
+        </span>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Pick the shape that comes next"
+        className="flex flex-wrap items-center justify-center gap-3"
+      >
+        {visual.choices.map((shape) => {
+          const isPicked = picked === shape;
+          const isCorrect = teachingMode && isPicked && shape === expected;
+          return (
+            <button
+              key={shape}
+              type="button"
+              onClick={() => handlePick(shape)}
+              aria-label={`${SHAPE_LABELS[shape]} — choose this shape`}
+              aria-pressed={isPicked}
+              className={cn(
+                CHOICE_BUTTON,
+                "size-20 rounded-full sm:size-24",
+                isPicked && "border-brand bg-brand-soft ring-4 ring-brand/20",
+                isCorrect && "animate-pop border-success bg-success-soft ring-4 ring-success/20",
+                teachingMode && isPicked && shape !== expected && "border-warning bg-warning-soft",
+              )}
+            >
+              <ShapeGlyph shape={shape} />
+            </button>
+          );
+        })}
+      </div>
+
+      <p aria-live="polite" className="min-h-6 text-center font-display text-base font-bold text-ink-soft">
+        {teachingMode
+          ? solved
+            ? `Yes! ${expected ? SHAPE_LABELS[expected] : "That shape"} comes next — the pattern repeats!`
+            : picked
+              ? "Not yet — look at the repeating part again."
+              : "Look at the repeating part, then tap the next shape."
+          : picked
+            ? `You chose ${SHAPE_LABELS[picked]}.`
+            : "Look at the repeating part, then tap the next shape."}
+      </p>
+    </div>
+  );
+}
+
+function JoinGroups({ visual, onComplete }: {
   readonly visual: ActivityVisualJoin;
   readonly onComplete?: () => void;
 }) {
-  const [doneFlags, setDoneFlags] = useState<Readonly<Record<string, boolean>>>({});
-  const markDone = (key: string) => {
-    const next = { ...doneFlags, [key]: true };
-    setDoneFlags(next);
-    if (allGroupsComplete([next.first ?? false, next.second ?? false, next.combined ?? false])) {
-      onComplete?.();
-    }
-  };
+  const [firstDone, setFirstDone] = useState(visual.firstCount === 0);
+  const [secondDone, setSecondDone] = useState(visual.secondCount === 0);
+  const [joined, setJoined] = useState(false);
+  const [countedAll, setCountedAll] = useState(false);
+  const total = visual.firstCount + visual.secondCount;
   return (
-    <div
-      aria-label="Joining two groups. Count the first group, then the second, then count the combined group."
-      className="flex flex-col items-center gap-3"
-    >
-      <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:items-start">
-        <CompareGroup
-          label={visual.firstLabel}
-          count={visual.firstCount}
-          objectKind={visual.objectKind}
-          objectLabel={visual.objectLabel}
-          onComplete={() => markDone("first")}
-        />
-        <span aria-hidden="true" className="pt-2 font-display text-4xl font-extrabold text-accent-strong">
-          +
-        </span>
-        <CompareGroup
-          label={visual.secondLabel}
-          count={visual.secondCount}
-          objectKind={visual.objectKind}
-          objectLabel={visual.objectLabel}
-          onComplete={() => markDone("second")}
-        />
-      </div>
-      <span aria-hidden="true" className="font-display text-3xl font-extrabold text-accent-strong">
-        ↓
-      </span>
-      <CompareGroup
-        label={visual.combinedLabel}
-        count={visual.firstCount + visual.secondCount}
-        objectKind={visual.objectKind}
-        objectLabel={visual.objectLabel}
-        onComplete={() => markDone("combined")}
-      />
+    <div className="flex w-full flex-col items-center gap-3">
+      {joined ? (
+        <>
+          <CompareGroup key="combined" label={visual.combinedLabel} count={total}
+            objectKind={visual.objectKind} objectLabel={visual.objectLabel}
+            onComplete={() => { setCountedAll(true); onComplete?.(); }} />
+          <p aria-live="polite" className="text-xl font-extrabold text-brand-strong">
+            {countedAll ? <>{visual.firstCount} + {visual.secondCount} = {total}</> : "Count them all."}
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="flex w-full flex-col items-center gap-3 md:flex-row md:items-start">
+            <CompareGroup label={visual.firstLabel} count={visual.firstCount} objectKind={visual.objectKind}
+              objectLabel={visual.objectLabel} onComplete={() => setFirstDone(true)} />
+            <span aria-hidden="true" className="text-3xl font-extrabold text-accent-strong">+</span>
+            <CompareGroup label={visual.secondLabel} count={visual.secondCount} objectKind={visual.objectKind}
+              objectLabel={visual.objectLabel} onComplete={() => setSecondDone(true)} />
+          </div>
+          <button type="button" disabled={!firstDone || !secondDone} onClick={() => {
+            setJoined(true);
+            if (total === 0) { setCountedAll(true); onComplete?.(); }
+          }} className="min-h-12 rounded-full bg-brand px-6 font-bold text-white focus-visible:outline-2 disabled:opacity-50">
+            Put together
+          </button>
+        </>
+      )}
     </div>
   );
 }
@@ -906,10 +1030,12 @@ function PictureChoice({
   visual,
   onChoice,
   onComplete,
+  onSpeak,
 }: {
   readonly visual: ActivityVisualPictureChoice;
   readonly onChoice?: (value: string) => void;
   readonly onComplete?: () => void;
+  readonly onSpeak?: (line: string) => void;
 }) {
   const [discoveredIds, setDiscoveredIds] = useState<ReadonlySet<string>>(new Set());
   const handlePick = (itemId: string, label: string) => {
@@ -918,6 +1044,7 @@ function PictureChoice({
       setDiscoveredIds(next);
       if (next.size === visual.items.length) onComplete?.();
     }
+    onSpeak?.(label);
     onChoice?.(label);
   };
   return (
@@ -947,10 +1074,12 @@ function LetterChoice({
   visual,
   onChoice,
   onComplete,
+  onSpeak,
 }: {
   readonly visual: ActivityVisualLetterChoice;
   readonly onChoice?: (value: string) => void;
   readonly onComplete?: () => void;
+  readonly onSpeak?: (line: string) => void;
 }) {
   const [collected, setCollected] = useState<ReadonlySet<string>>(new Set());
   const handlePick = (letter: string) => {
@@ -959,6 +1088,7 @@ function LetterChoice({
       setCollected(next);
       if (next.size === visual.letters.length) onComplete?.();
     }
+    onSpeak?.(letter);
     onChoice?.(letter);
   };
   return (
@@ -991,9 +1121,11 @@ function LetterChoice({
 function LetterForms({
   visual,
   onChoice,
+  onSpeakForm,
 }: {
   readonly visual: ActivityVisualLetterForms;
   readonly onChoice?: (value: string) => void;
+  readonly onSpeakForm?: (text: string) => void;
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selected = visual.forms[selectedIndex] ?? visual.forms[0];
@@ -1009,6 +1141,7 @@ function LetterForms({
             type="button"
             onClick={() => {
               setSelectedIndex(index);
+              onSpeakForm?.(form.text);
               onChoice?.(form.text);
             }}
             aria-label={form.label}
@@ -1243,15 +1376,19 @@ function SentenceBuild({
 function StoryScene({
   visual,
   onComplete,
+  onSpeak,
 }: {
   readonly visual: ActivityVisualStoryScene;
   readonly onComplete?: () => void;
+  readonly onSpeak?: (line: string) => void;
 }) {
   const [foundIds, setFoundIds] = useState<ReadonlySet<string>>(new Set());
   const [lastFoundId, setLastFoundId] = useState<string | null>(null);
   const found = visual.items.find((item) => item.id === lastFoundId);
   const handleDiscover = (itemId: string) => {
     setLastFoundId(itemId);
+    const item = visual.items.find((entry) => entry.id === itemId);
+    if (item) onSpeak?.(item.fact ? item.label + ". " + item.fact : item.label);
     if (!foundIds.has(itemId)) {
       const next = new Set(foundIds).add(itemId);
       setFoundIds(next);
@@ -1453,12 +1590,15 @@ function SequenceSteps({
 }) {
   const [nextIndex, setNextIndex] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [tryAgain, setTryAgain] = useState(false);
   const placed = visual.steps.slice(0, nextIndex);
 
   const pick = (tileId: string) => {
     if (submitted) return;
     const expected = visual.steps[nextIndex];
-    if (!expected || expected.id !== tileId) return;
+    if (!expected) return;
+    if (expected.id !== tileId) { setTryAgain(true); return; }
+    setTryAgain(false);
     const next = nextIndex + 1;
     setNextIndex(next);
     if (next === visual.steps.length) {
@@ -1480,9 +1620,9 @@ function SequenceSteps({
                 : "border-dashed border-border-strong bg-surface",
             )}
           >
-            <span aria-hidden="true" className="scale-75">
+            {index < nextIndex ? <span aria-hidden="true" className="scale-75">
               <PictureGlyph kind={step.kind} />
-            </span>
+            </span> : null}
             <span className="font-display text-xs font-extrabold text-ink">
               {index < nextIndex ? step.label : "?"}
             </span>
@@ -1511,9 +1651,10 @@ function SequenceSteps({
           );
         })}
       </div>
+      <p role="status" className="text-center font-bold text-muted">{tryAgain ? "Try a different picture for this step." : ""}</p>
       <button
         type="button"
-        onClick={() => { setNextIndex(0); setSubmitted(false); }}
+        onClick={() => { setNextIndex(0); setSubmitted(false); setTryAgain(false); }}
         className="rounded-full border border-border bg-surface px-5 py-2 font-display text-sm font-bold text-ink shadow-card focus-visible:shadow-focus focus-visible:outline-none"
       >
         Start again
@@ -1571,6 +1712,7 @@ function CollectSet({
       <button
         type="button"
         onClick={finish}
+        disabled={selectedIds.size === 0}
         className="rounded-full bg-brand px-8 py-3 font-display text-lg font-extrabold text-white shadow-raised transition hover:bg-brand-strong focus-visible:shadow-focus focus-visible:outline-none"
       >
         Finished collecting
@@ -1666,14 +1808,17 @@ function MemoryMatch({
 function FindScene({
   visual,
   onChoice,
+  hideCount,
 }: {
   readonly visual: ActivityVisualFindScene;
+  readonly hideCount?: boolean;
   readonly onChoice?: (value: string) => void;
 }) {
   const [foundIds, setFoundIds] = useState<ReadonlySet<string>>(new Set());
   const [lastMissedId, setLastMissedId] = useState<string | null>(null);
 
   const handlePick = (itemId: string) => {
+    if (foundIds.size === visual.targetIds.length) return;
     if (!visual.targetIds.includes(itemId)) {
       setLastMissedId(itemId);
       return;
@@ -1718,7 +1863,7 @@ function FindScene({
           ? "Everything found — super searching!"
           : lastMissedId
             ? "Not that one — keep looking!"
-            : `${foundIds.size} of ${visual.targetIds.length} found`}
+            : hideCount ? "Keep looking for apples." : `${foundIds.size} of ${visual.targetIds.length} found`}
       </p>
     </div>
   );
@@ -1776,21 +1921,22 @@ function ExperimentLab({
 function TenFrame({
   visual,
   onChoice,
+  answerLocked,
 }: {
   readonly visual: ActivityVisualTenFrame;
   readonly onChoice?: (value: string) => void;
+  readonly answerLocked?: boolean;
 }) {
   const [count, setCount] = useState(0);
 
   const handleCell = (index: number) => {
     const next = index < count ? index : index + 1;
     setCount(next);
-    if (next === visual.target) onChoice?.(String(visual.target));
   };
 
   return (
-    <div aria-label={`Ten-frame builder. Fill ${visual.target} spaces`} className="flex flex-col items-center gap-4">
-      <div className="grid grid-cols-5 gap-2 rounded-3xl border-2 border-accent-strong/40 bg-accent-soft/60 p-4">
+    <div aria-label="Ten-frame builder. Tap spaces to build your answer." className="flex flex-col items-center gap-4">
+      <div className="grid grid-cols-5 gap-1 rounded-3xl border-2 border-accent-strong/40 bg-accent-soft/60 p-2 sm:gap-2 sm:p-4">
         {Array.from({ length: 10 }, (_, index) => {
           const filled = index < count;
           return (
@@ -1798,10 +1944,11 @@ function TenFrame({
               key={index}
               type="button"
               onClick={() => handleCell(index)}
-              aria-label={filled ? `Filled counter ${index + 1}. Tap to remove from here` : `Empty space ${index + 1}. Tap to add a counter`}
+              disabled={answerLocked}
+              aria-label={filled ? `Filled counter ${index + 1}. Tap to remove from here` : `Empty space ${index + 1}. Tap to fill up to this space`}
               aria-pressed={filled}
               className={cn(
-                "flex size-16 items-center justify-center rounded-2xl border-2 border-dashed border-border-strong bg-surface transition active:scale-95 focus-visible:shadow-focus focus-visible:outline-none sm:size-20",
+                "flex size-[clamp(28px,10vw,64px)] items-center justify-center rounded-2xl border-2 border-dashed border-border-strong bg-surface transition active:scale-95 focus-visible:shadow-focus focus-visible:outline-none sm:size-20",
                 filled && "animate-pop border-solid border-success bg-success-soft",
               )}
             >
@@ -1816,8 +1963,11 @@ function TenFrame({
       </div>
       <p aria-live="polite" className="font-display text-lg font-extrabold text-ink">
         Counters: <span className="text-brand-strong">{count}</span>
-        {count === visual.target ? " — that's it!" : ""}
       </p>
+      <button type="button" disabled={answerLocked} onClick={() => onChoice?.(String(count))}
+        className="min-h-12 rounded-full bg-brand px-8 font-bold text-white focus-visible:outline-2 disabled:opacity-50">
+        Check
+      </button>
     </div>
   );
 }

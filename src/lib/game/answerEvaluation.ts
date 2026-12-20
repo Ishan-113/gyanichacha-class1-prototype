@@ -133,7 +133,12 @@ export function isCorrectTextAnswer(raw: string, correctAnswer: string): boolean
   return false;
 }
 
-export function isCorrectLearningAnswer(raw: string, correctAnswer: string): boolean {
+export function isCorrectLearningAnswer(raw: string, correctAnswer: string, source: "tap" | "voice" = "voice"): boolean {
+  // Tapped buttons and collected sets describe the entire response, not a transcript.
+  if (source === "tap") {
+    const target = normalizeTextAnswer(correctAnswer);
+    return target !== "" && normalizeTextAnswer(raw) === target;
+  }
   if (/^\d+$/.test(correctAnswer.trim())) {
     return parseLastNumberAnswer(raw) === Number.parseInt(correctAnswer, 10);
   }

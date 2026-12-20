@@ -41,7 +41,6 @@ export const MATH_STRINGS = {
   voiceUnknown:
     "Hmm, that didn't work. Tap the microphone to try once more, or tap a number.",
   voiceErrorCode: (code: string) => `(browser error: ${code})`,
-  listenToQuestion: "Listen to question",
   speakingQuestion: "Speaking…",
   chooseAnswer: "Choose your answer",
   xpLabel: "XP",

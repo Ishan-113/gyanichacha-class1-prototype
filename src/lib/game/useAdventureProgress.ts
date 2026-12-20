@@ -99,7 +99,7 @@ export function useAdventureProgress(
       const trimmed = rawAnswer.trim();
       if (!trimmed) return false;
 
-      const correct = isCorrectLearningAnswer(trimmed, activity.correctAnswer);
+      const correct = isCorrectLearningAnswer(trimmed, activity.correctAnswer, source);
 
       if (correct) {
         if (!awardedRef.current.has(activity.id)) {

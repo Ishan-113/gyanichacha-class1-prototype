@@ -8,7 +8,7 @@ export const EVS_STRINGS = {
   topicsHeading: "In this adventure you will:",
   startButton: "Start EVS Adventure",
   howToTap: "Tap pictures to explore, match, sort and build.",
-  howToListen: "Tap Listen to hear Chacha explain each step.",
+  howToListen: "Tap Listen to hear Tara explain each step.",
   howToSafe: "No timers and no losing points. Exploring and mistakes are part of learning!",
   completionTitle: "You did it, explorer!",
   completionBody:

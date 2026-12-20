@@ -23,7 +23,7 @@ export const ENGLISH_TOPICS: readonly EnglishTopic[] = [
   {
     id: "phonics",
     title: "Letter Sounds and Phonics",
-    concept: "Every letter has a sound, and words begin with sounds.",
+    concept: "Listen to the first sound in a word and match it to a letter.",
   },
   {
     id: "letters-around",

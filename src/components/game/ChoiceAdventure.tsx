@@ -1,15 +1,15 @@
-"use client";
+﻿"use client";
 
 import {
-  useCallback,
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { ChachaMascot } from "@/components/character/ChachaMascot";
 import {
   SubjectMascot,
+  SUBJECT_MASCOT_META,
+  teacherListenLabel,
   mascotMoodFromCharacterMood,
   type SubjectMascotKind,
 } from "@/components/character/SubjectMascot";
@@ -24,11 +24,8 @@ import { LEARNING_PHASE_LABELS } from "@/features/math/topics";
 import { useAdventureProgress } from "@/lib/game/useAdventureProgress";
 import { playGentlePop, playSuccessChime } from "@/lib/sound";
 import { useSpeechRecognition } from "@/lib/speech/useSpeechRecognition";
-import {
-  cancelSpeech,
-  isSpeechSynthesisSupported,
-  speakText,
-} from "@/lib/speech/speak";
+import { findRecordedClip } from "@/lib/speech/recordedLessonSpeech";
+import { addressLearner, useLessonNarration } from "@/lib/speech/useLessonNarration";
 import type { LearningActivity } from "@/types/game";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +57,8 @@ export interface ChoiceAdventureStrings {
   readonly continueButton?: string;
   readonly finishButton?: string;
   readonly finishActivityHint?: string;
+  readonly retryLine?: string;
+  readonly listeningLine?: string;
 }
 
 /**
@@ -94,24 +93,15 @@ export interface ChoiceAdventureProps {
   readonly speechLang?: string;
   /** Text-to-speech locale (default en-IN; Hindi passes hi-IN). */
   readonly ttsLang?: string;
-  /**
-   * Subject teaching partner. GyaniChacha teaches (teach/explore);
-   * the partner reacts during practice/assessment and joins welcomes
-   * and completions. Omit for Chacha throughout.
-   */
+  /** Subject teacher, with Chacha as the guide. */
   readonly subject?: SubjectMascotKind;
-}
-
-function subscribeNoop() {
-  return () => {};
-}
-
-function getClientTtsSupported(): boolean {
-  return isSpeechSynthesisSupported();
-}
-
-function getServerTtsSupported(): boolean {
-  return false;
+  readonly onFinish?: (result: { xp: number; totalXp: number; starsEarned: readonly boolean[]; completedIds: readonly string[] }) => void;
+  readonly onExit?: () => void;
+  readonly heading?: string;
+  readonly autoStart?: boolean;
+  readonly studentName?: string;
+  readonly completionTitle?: string;
+  readonly completionBody?: string;
 }
 
 /**
@@ -129,7 +119,16 @@ export function ChoiceAdventure({
   speechLang = SPEECH_LANG,
   ttsLang = SPEECH_LANG,
   subject,
+  onFinish,
+  onExit,
+  heading,
+  autoStart,
+  studentName,
+  completionTitle,
+  completionBody,
 }: ChoiceAdventureProps) {
+  const teacherName = subject ? SUBJECT_MASCOT_META[subject].name : "the guide";
+  const listenLabel = strings.listenLabel ?? teacherListenLabel(subject);
   const progress = useAdventureProgress(activities);
   const speech = useSpeechRecognition(speechLang);
   const {
@@ -144,67 +143,25 @@ export function ChoiceAdventure({
   } = progress;
 
   const [muted, setMuted] = useState(false);
+  const [run, setRun] = useState(0);
   const [teachStep, setTeachStep] = useState<{
     readonly activityId: string;
     readonly step: number;
   }>({ activityId: "", step: 0 });
   const [exploreDoneId, setExploreDoneId] = useState<string>("");
   const continueRef = useRef<HTMLButtonElement | null>(null);
-  const ttsSupported = useSyncExternalStore(
-    subscribeNoop,
-    getClientTtsSupported,
-    getServerTtsSupported,
-  );
-  const [isSpeakingQuestion, setIsSpeakingQuestion] = useState(false);
-  const spokenQuestionIdsRef = useRef<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    if (autoStart) {
+      progress.startAdventure();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart]);
 
   const isListening = speech.status === "listening";
 
   useEffect(() => {
     if (isCelebrating) continueRef.current?.focus();
   }, [isCelebrating]);
-
-  const speakQuestion = useCallback(
-    (target: LearningActivity) => {
-      if (muted) return;
-      setIsSpeakingQuestion(true);
-      const isTeaching = target.phase === "teach" || target.phase === "explore";
-      const lines =
-        target.teachSteps && target.teachSteps.length > 0
-          ? target.teachSteps
-          : [target.introLine];
-      const step =
-        teachStep.activityId === target.id
-          ? Math.min(teachStep.step, lines.length - 1)
-          : 0;
-      const text = isTeaching
-        ? (lines[step] ?? target.introLine)
-        : `${target.introLine} ${target.questionText}`;
-      const started = speakText(text, {
-        lang: ttsLang,
-        onEnd: () => setIsSpeakingQuestion(false),
-        onError: () => setIsSpeakingQuestion(false),
-      });
-      if (!started) setIsSpeakingQuestion(false);
-    },
-    [muted, teachStep, ttsLang],
-  );
-
-  useEffect(() => {
-    if (stage !== "playing" || !activity || muted) return;
-    if (spokenQuestionIdsRef.current.has(activity.id)) return;
-    spokenQuestionIdsRef.current = new Set([
-      ...spokenQuestionIdsRef.current,
-      activity.id,
-    ]);
-    speakQuestion(activity);
-  }, [stage, activity, muted, speakQuestion]);
-
-  useEffect(() => {
-    return () => {
-      cancelSpeech();
-    };
-  }, []);
 
   const phase = activity?.phase ?? "practice";
   const isTeachingStop = !!activity && (phase === "teach" || phase === "explore");
@@ -219,6 +176,7 @@ export function ChoiceAdventure({
       ? Math.min(teachStep.step, Math.max(0, teachLines.length - 1))
       : 0;
   const isLastTeachStep = teachStepIndex >= teachLines.length - 1;
+  const interactionLocked = isTeachingStop && teachStepIndex < (activity?.interactionStartsAtStep ?? 0);
   const topic = topics.find((entry) => entry.id === activity?.topicId);
   const needsExploreCompletion =
     !!activity &&
@@ -227,7 +185,7 @@ export function ChoiceAdventure({
   const exploreComplete =
     !needsExploreCompletion || exploreDoneId === activity?.id;
   const showMic =
-    !!activity && !isTeachingStop && activity.visual.type === "picture-choice";
+    !!activity && !isTeachingStop && !isCelebrating && activity.visual.type === "picture-choice";
   const isLastActivity = currentIndex >= activities.length - 1;
 
   const mood = isCelebrating
@@ -238,31 +196,47 @@ export function ChoiceAdventure({
         ? "encouraging"
         : "idle";
 
-  const bubbleLine = !activity
+  const retryLine = strings.retryLine ?? GENTLE_TRY_AGAIN;
+  const rawBubbleLine = !activity
     ? ""
     : isCelebrating
       ? activity.successLine
       : isTeachingStop
         ? (teachLines[teachStepIndex] ?? activity.introLine)
         : isListening
-          ? LISTENING_LINE
+          ? (strings.listeningLine ?? LISTENING_LINE)
           : feedback?.kind === "incorrect"
-            ? `${GENTLE_TRY_AGAIN} ${feedback.hint ?? activity.hintLine}`
+            ? `${retryLine} ${feedback.hint ?? activity.hintLine}`
             : activity.introLine;
 
+  const bubbleLine = addressLearner(rawBubbleLine, studentName);
+  // The text still greets the learner by name. Prerecorded narration uses the fixed classroom script.
+  const lineForPlayback = (line: string) => findRecordedClip(subject, line)
+    ? line
+    : addressLearner(line, studentName);
+  const speechLine = !activity ? "" : lineForPlayback(isTeachingStop || isCelebrating || feedback?.kind === "incorrect"
+    ? rawBubbleLine
+    : activity.questionSpoken);
+  const narrationKey = stage === "playing" && activity && !isListening
+    ? activity.id + (isCelebrating ? ":success" : isTeachingStop ? ":step:" + teachStepIndex
+      : feedback?.kind === "incorrect" ? ":retry:" + progress.attemptsOnCurrent
+      : ":question")
+    : undefined;
+  const narration = useLessonNarration(narrationKey && run + ":" + narrationKey, speechLine, muted || isListening, ttsLang, subject);
+
   const submitChoice = (value: string, source: "tap" | "voice") => {
-    if (!activity || isCelebrating) return;
+    if (!activity || isCelebrating || (source === "tap" && isListening)) return;
     if (source === "tap") speech.clearFeedback();
     const correct = progress.submitAnswer(value, source, {
       correctMessage: activity.successLine,
-      incorrectMessage: GENTLE_TRY_AGAIN,
+      incorrectMessage: retryLine,
     });
     if (correct) playSuccessChime(muted);
     else playGentlePop(muted);
   };
 
   const handleChoice = (value: string) => {
-    if (!activity || isCelebrating) return;
+    if (!activity || isCelebrating || interactionLocked || isListening) return;
     const visualType = activity.visual.type;
     if (
       (visualType === "letter-match" || visualType === "picture-match") &&
@@ -287,28 +261,28 @@ export function ChoiceAdventure({
   };
 
   const handleTeachComplete = () => {
-    if (activity) setExploreDoneId(activity.id);
+    if (activity && !interactionLocked) setExploreDoneId(activity.id);
   };
 
   const handleTeachNext = () => {
-    if (!activity || isCelebrating || !exploreComplete) return;
+    if (!activity || isCelebrating || (isLastTeachStep && !exploreComplete)) return;
     if (!isLastTeachStep) {
-      setTeachStep({ activityId: activity.id, step: teachStepIndex + 1 });
+      const nextStep = teachStepIndex + 1;
+      setTeachStep({ activityId: activity.id, step: nextStep });
+      narration.play(lineForPlayback(teachLines[nextStep] ?? activity.introLine), run + ":" + activity.id + ":step:" + nextStep);
       return;
     }
-    cancelSpeech();
-    setIsSpeakingQuestion(false);
+    narration.stop();
     const correct = progress.submitAnswer(activity.correctAnswer, "tap", {
       correctMessage: activity.successLine,
-      incorrectMessage: GENTLE_TRY_AGAIN,
+      incorrectMessage: retryLine,
     });
     if (correct) playSuccessChime(muted);
   };
 
   const handleStartListening = () => {
     if (!activity || isCelebrating) return;
-    cancelSpeech();
-    setIsSpeakingQuestion(false);
+    narration.stop();
     speech.clearFeedback();
     speech.startListening((rawTranscript) => {
       submitChoice(rawTranscript, "voice");
@@ -316,10 +290,9 @@ export function ChoiceAdventure({
   };
 
   const resetLocalState = () => {
-    spokenQuestionIdsRef.current = new Set();
+    narration.reset();
     setTeachStep({ activityId: "", step: 0 });
     setExploreDoneId("");
-    setIsSpeakingQuestion(false);
   };
 
   const handleStartAdventure = () => {
@@ -328,25 +301,34 @@ export function ChoiceAdventure({
   };
 
   const handleRestart = () => {
-    cancelSpeech();
+    setRun((prev) => prev + 1);
     resetLocalState();
     speech.stopListening();
     progress.restart();
   };
 
   const handleContinue = () => {
-    cancelSpeech();
-    setIsSpeakingQuestion(false);
+    narration.stop();
     speech.stopListening();
     progress.advance();
   };
 
   const starsEarnedCount = starsEarned.filter(Boolean).length;
 
+  const finishReportedRef = useRef(false);
+  useEffect(() => {
+    if (stage === "complete" && !finishReportedRef.current) {
+      finishReportedRef.current = true;
+      onFinish?.({ xp, totalXp, starsEarned, completedIds: activities.filter((_, i) => starsEarned[i]).map((a) => a.id) });
+    }
+    if (stage !== "complete") finishReportedRef.current = false;
+  }, [stage, onFinish, xp, totalXp, starsEarned, activities]);
+
   const visualHint = !activity
     ? ""
+    : interactionLocked ? "Look and listen first."
     : isTeachingStop && phase === "teach"
-      ? "Look, listen and tap along with Chacha"
+      ? "Look, listen and tap along with " + teacherName
       : isTeachingStop
         ? "Explore — tap and discover with Chacha"
         : activity.visual.type === "letter-choice"
@@ -366,14 +348,17 @@ export function ChoiceAdventure({
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-5 sm:px-6">
+      {heading ? <p className="font-display text-lg font-extrabold text-ink">{heading}</p> : null}
       <AdventureHud
         xp={xp}
         starsEarnedCount={starsEarnedCount}
         starsTotal={activities.length}
         muted={muted}
         showRestart={stage === "playing"}
-        onToggleMute={() => setMuted((value) => !value)}
+        onToggleMute={() => { if (!muted) narration.stop(); setMuted((prev) => !prev); }}
         onRestart={handleRestart}
+        onExit={onExit}
+        exitLabel="Back"
       />
 
       {stage === "welcome" ? (
@@ -389,7 +374,7 @@ export function ChoiceAdventure({
               ) : null}
             </div>
             <SpeechBubble className="max-w-md text-left">
-              {strings.welcomeLine}
+              {addressLearner(strings.welcomeLine, studentName)}
             </SpeechBubble>
             <div>
               <p className="font-display text-sm font-extrabold tracking-[0.16em] text-brand uppercase">
@@ -448,14 +433,17 @@ export function ChoiceAdventure({
 
           <div className="mt-6 grid items-start gap-6 lg:grid-cols-[auto_1fr] lg:gap-10">
             <div className="flex flex-col items-center gap-4">
-              {isTeachingStop || !subject ? (
-                <ChachaMascot mood={mood} className="h-44 w-44 sm:h-56 sm:w-56 lg:h-64 lg:w-64" />
+              {subject ? (
+                <div className="flex items-end justify-center gap-1">
+                  <SubjectMascot
+                    subject={subject}
+                    mood={mascotMoodFromCharacterMood(mood)}
+                    className="h-40 w-40 shrink-0 sm:h-52 sm:w-52 lg:h-60 lg:w-60"
+                  />
+                  <ChachaMascot mood="encouraging" className="h-24 w-24 shrink-0 sm:h-28 sm:w-28 lg:h-32 lg:w-32" />
+                </div>
               ) : (
-                <SubjectMascot
-                  subject={subject}
-                  mood={mascotMoodFromCharacterMood(mood)}
-                  className="h-44 w-44 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
-                />
+                <ChachaMascot mood={mood} className="h-44 w-44 sm:h-56 sm:w-56 lg:h-64 lg:w-64" />
               )}
               <SpeechBubble className="max-w-xs">{bubbleLine}</SpeechBubble>
             </div>
@@ -480,38 +468,39 @@ export function ChoiceAdventure({
                 >
                   {activity.questionText}
                 </p>
-                <p className="sr-only">{activity.questionSpoken}</p>
-                {ttsSupported ? (
+                {narration.supported ? (
                   <button
                     type="button"
-                    onClick={() => speakQuestion(activity)}
-                    disabled={isSpeakingQuestion}
-                    aria-label={strings.listenLabel ?? "Listen to Chacha"}
+                    onClick={() => narration.play(speechLine)}
+                    disabled={muted || isListening}
+                    aria-label={listenLabel}
                     className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-soft px-5 py-2 font-display text-base font-bold text-brand-strong shadow-card transition hover:bg-brand-soft focus-visible:shadow-focus focus-visible:outline-none disabled:cursor-wait disabled:opacity-70"
                   >
                     <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true" focusable="false">
                       <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
-                      {isSpeakingQuestion ? (
+                      {narration.speaking ? (
                         <path d="M16.5 8.5a5 5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="animate-pulse" />
                       ) : (
                         <path d="M16 8.5c1.2 1 1.2 6 0 7M18.5 6c2 1.8 2 10.2 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                       )}
                     </svg>
-                    {isSpeakingQuestion
+                    {narration.speaking
                       ? (strings.speakingLabel ?? "Speaking…")
-                      : (strings.listenLabel ?? "Listen to Chacha")}
+                      : (listenLabel)}
                   </button>
                 ) : null}
               </div>
 
-              <div className="flex justify-center rounded-[1.75rem] bg-surface-muted px-4 py-6 sm:py-8">
+              <fieldset disabled={interactionLocked || isCelebrating || isListening} className="flex min-w-0 justify-center rounded-[1.75rem] bg-surface-muted px-4 py-6 sm:py-8">
                 <ActivityVisuals
-                  key={activity.id}
+                  key={activity.id + ":" + run}
                   visual={activity.visual}
                   onChoice={handleChoice}
+                  onSpeakForm={!muted && isTeachingStop && !interactionLocked ? narration.play : undefined}
+                  answerLocked={isCelebrating}
                   onComplete={isTeachingStop ? handleTeachComplete : undefined}
                 />
-              </div>
+              </fieldset>
 
               <p className="text-center font-display text-base font-bold text-muted">
                 {visualHint}
@@ -522,7 +511,7 @@ export function ChoiceAdventure({
                   <button
                     type="button"
                     onClick={handleTeachNext}
-                    disabled={!exploreComplete}
+                    disabled={isLastTeachStep && !exploreComplete}
                     className="inline-flex min-h-16 items-center justify-center gap-2 rounded-full bg-accent px-10 font-display text-xl font-extrabold text-on-accent shadow-raised transition hover:-translate-y-0.5 hover:bg-accent focus-visible:shadow-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isLastTeachStep
@@ -534,7 +523,7 @@ export function ChoiceAdventure({
                         : "Next clue"}
                     <span aria-hidden="true">→</span>
                   </button>
-                  {needsExploreCompletion && !exploreComplete ? (
+                  {isLastTeachStep && needsExploreCompletion && !exploreComplete ? (
                     <p className="text-sm font-bold text-muted">
                       {strings.finishActivityHint ??
                         "Finish the activity on the screen to continue."}
@@ -571,7 +560,7 @@ export function ChoiceAdventure({
                         : (strings.continueButton ?? "Continue")}
                       <span aria-hidden="true">→</span>
                     </button>
-                    <p className="font-display text-sm font-bold text-success">{activity.nextLine}</p>
+                    <p className="font-display text-sm font-bold text-success">{addressLearner(activity.nextLine, studentName)}</p>
                   </>
                 ) : null}
               </div>
@@ -586,8 +575,8 @@ export function ChoiceAdventure({
           totalXp={totalXp}
           starsEarned={starsEarned}
           onRestart={handleRestart}
-          title={strings.completionTitle}
-          body={strings.completionBody}
+          title={completionTitle ?? strings.completionTitle}
+          body={completionBody ?? strings.completionBody}
           companionMascot={
             subject ? (
               <SubjectMascot subject={subject} mood="celebrating" className="h-36 w-36 shrink-0" />

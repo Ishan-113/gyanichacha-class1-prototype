@@ -14,7 +14,10 @@ export function isSpeechSynthesisSupported(): boolean {
   );
 }
 
+let currentUtterance = 0;
+
 export function cancelSpeech() {
+  currentUtterance += 1;
   try {
     if (isSpeechSynthesisSupported()) {
       window.speechSynthesis.cancel();
@@ -29,10 +32,13 @@ interface SpeakOptions {
   readonly onError?: () => void;
   /** BCP-47 language for the utterance (default en-IN). */
   readonly lang?: string;
+  readonly requireMatchingVoice?: boolean;
 }
 
 export interface VoiceLike {
   readonly lang: string;
+  readonly name?: string;
+  readonly default?: boolean;
 }
 
 /**
@@ -46,14 +52,13 @@ export function pickPreferredVoice<T extends VoiceLike>(
   requestedLang: string,
 ): T | undefined {
   const requested = requestedLang.toLowerCase();
-  const family = requested.split("-")[0] ?? requested;
-  return (
-    voices.find((voice) => voice.lang.toLowerCase().startsWith(requested)) ??
-    voices.find((voice) => voice.lang.toLowerCase().startsWith(family)) ??
-    (requested.startsWith("en")
-      ? voices.find((voice) => voice.lang.toLowerCase().startsWith("en"))
-      : undefined)
-  );
+  const family = requested.split("-")[0];
+  const suitable = voices.filter((voice) => voice.lang.toLowerCase().split("-")[0] === family);
+  const exact = suitable.filter((voice) => voice.lang.toLowerCase() === requested);
+  const candidates = exact.length ? exact : suitable;
+  return candidates.find((voice) => /\b(natural|neural|enhanced|premium)\b/i.test(voice.name ?? ""))
+    ?? candidates.find((voice) => voice.default)
+    ?? candidates[0];
 }
 
 /** Speaks `text` once. Returns false when synthesis is unavailable. */
@@ -61,23 +66,25 @@ export function speakText(text: string, options?: SpeakOptions): boolean {
   if (!isSpeechSynthesisSupported() || !text.trim()) return false;
   try {
     const synth = window.speechSynthesis;
-    synth.cancel(); // never queue overlapping questions
+    cancelSpeech(); // never queue overlapping questions
+    const utteranceId = currentUtterance;
 
     const utterance = new SpeechSynthesisUtterance(text);
     const requestedLang = options?.lang ?? "en-IN";
     utterance.lang = requestedLang;
-    utterance.rate = 0.95;
-    utterance.pitch = 1.05;
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
 
     const voices = synth.getVoices();
     const preferred = pickPreferredVoice(voices, requestedLang);
+    if (!preferred && options?.requireMatchingVoice) return false;
     if (preferred) {
       utterance.voice = preferred;
       utterance.lang = preferred.lang;
     }
 
-    if (options?.onEnd) utterance.onend = options.onEnd;
-    if (options?.onError) utterance.onerror = options.onError;
+    utterance.onend = () => { if (utteranceId === currentUtterance) options?.onEnd?.(); };
+    utterance.onerror = () => { if (utteranceId === currentUtterance) options?.onError?.(); };
 
     synth.speak(utterance);
     return true;

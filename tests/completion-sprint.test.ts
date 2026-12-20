@@ -175,7 +175,7 @@ describe("all-stops data integrity", () => {
           assert.equal(visual.target, Number(activity.correctAnswer), activity.id);
           break;
         case "find-scene":
-          assert.equal(activity.correctAnswer, "found", activity.id);
+          assert.equal(activity.correctAnswer, activity.id === "math-counting-check" ? String(visual.targetIds.length) : "found", activity.id);
           assert.ok(visual.targetIds.length >= 1, activity.id);
           break;
       }

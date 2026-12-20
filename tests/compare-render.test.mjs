@@ -33,6 +33,10 @@ function transpile(relativeSource, extraReplacements = []) {
 
 writeFileSync(join(tmpDir, "utils.mjs"), transpile("src/lib/utils.ts"));
 writeFileSync(
+  join(tmpDir, "operations.mjs"),
+  transpile("src/features/math/operations.ts"),
+);
+writeFileSync(
   join(tmpDir, "visualCompletion.mjs"),
   transpile("src/features/math/visualCompletion.ts"),
 );
@@ -41,11 +45,13 @@ writeFileSync(
   transpile("src/features/math/ActivityVisuals.tsx", [
     ['@/lib/utils', "./utils.mjs"],
     ["./visualCompletion", "./visualCompletion.mjs"],
+    ["./operations", "./operations.mjs"],
   ]),
 );
+writeFileSync(join(tmpDir, "MascotArtwork.mjs"), transpile("src/components/character/MascotArtwork.tsx"));
 writeFileSync(
   join(tmpDir, "SubjectMascot.mjs"),
-  transpile("src/components/character/SubjectMascot.tsx"),
+  transpile("src/components/character/SubjectMascot.tsx", [["./MascotArtwork", "./MascotArtwork.mjs"]]),
 );
 mkdirSync(tmpDir, { recursive: true });
 
@@ -128,19 +134,33 @@ describe("existing visuals still render (regression)", () => {
 });
 
 describe("completion sprint visuals rendering", () => {
+  it("pattern visual renders repeating units, the next blank and distinct choices", () => {
+    const html = render({
+      type: "pattern",
+      sequence: ["circle", "square", "circle", "square"],
+      choices: ["circle", "square", "triangle", "rectangle"],
+    });
+    assert.match(html, /Repeating shape pattern: circle, square, circle, square/);
+    assert.equal((html.match(/choose this shape/g) ?? []).length, 4);
+    assert.match(html, /Triangle — choose this shape/);
+    assert.match(html, /Rectangle — choose this shape/);
+    assert.match(html, /Look at the repeating part, then tap the next shape/);
+  });
+
   it("shapes visual renders one labelled tappable button per shape", () => {
     const html = render({
       type: "shapes",
       shapes: ["circle", "square", "triangle", "circle"],
       targets: ["circle", "square"],
     });
-    assert.equal((html.match(/Tap to count it/g) ?? []).length, 4);
+    assert.equal((html.match(/Tap to check it/g) ?? []).length, 4);
+    assert.match(html, /Tap only the circles and squares/);
     assert.match(html, /circle 1/);
     assert.match(html, /square 2/);
     assert.match(html, /triangle 3/);
   });
 
-  it("join visual renders both groups and the combined group", () => {
+  it("join visual waits before revealing the combined group", () => {
     const html = render({
       type: "join",
       objectKind: "apple",
@@ -152,9 +172,10 @@ describe("completion sprint visuals rendering", () => {
       combinedLabel: "All apples together",
     });
     assert.match(html, /Apples in my basket/);
-    assert.match(html, /All apples together/);
-    // 3 + 2 tappable group objects + 5 tappable combined objects.
-    assert.equal((html.match(/Tap to count it/g) ?? []).length, 10);
+    assert.match(html, /Apples from the tree/);
+    assert.match(html, /Put together/);
+    assert.doesNotMatch(html, /All apples together/);
+    assert.equal((html.match(/Tap to count it/g) ?? []).length, 5);
   });
 
 describe("English visuals rendering", () => {

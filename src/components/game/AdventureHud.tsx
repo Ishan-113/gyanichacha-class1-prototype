@@ -32,6 +32,8 @@ interface AdventureHudProps {
   readonly showRestart: boolean;
   readonly onToggleMute: () => void;
   readonly onRestart: () => void;
+  readonly onExit?: () => void;
+  readonly exitLabel?: string;
 }
 
 export function AdventureHud({
@@ -42,6 +44,8 @@ export function AdventureHud({
   showRestart,
   onToggleMute,
   onRestart,
+  onExit,
+  exitLabel = "Back",
 }: AdventureHudProps) {
   return (
     <header className="flex flex-wrap items-center gap-3 rounded-[1.75rem] border border-border bg-surface/90 px-4 py-3 shadow-card backdrop-blur sm:px-6">
@@ -101,6 +105,11 @@ export function AdventureHud({
             <path d="M20 12a8 8 0 0 0-14.9-3L4 11M4 12a8 8 0 0 0 14.9 3l1.1-2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="hidden sm:inline">{MATH_STRINGS.restartButton}</span>
+        </button>
+      ) : null}
+      {onExit ? (
+        <button type="button" onClick={onExit} className="flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-display text-sm font-bold text-ink shadow-card transition hover:border-brand/40 focus-visible:shadow-focus focus-visible:outline-none">
+          <span aria-hidden="true">←</span><span className="hidden sm:inline">{exitLabel}</span>
         </button>
       ) : null}
     </header>

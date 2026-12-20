@@ -12,6 +12,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
   // ── Topic 1: My Body and Five Senses ────────────────────────────────
   {
     id: "evs-senses-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "body-senses",
     phase: "teach",
@@ -21,8 +22,8 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     introLine: "Hello, explorer! Your body has five sense helpers. Tap each picture and discover which sense helps us!",
     teachSteps: [
       "Hello, explorer! Your body has five sense helpers that tell you about the world.",
-      "Eyes see colours and light. Ears hear sweet songs. Nose smells yummy food. Tongue tastes sweet and sour. Hands feel soft and rough.",
-      "Tap each garden picture: we SEE the sun, HEAR the bird, SMELL the mango, TASTE from the cup, and FEEL the flower with our hands.",
+      "Our eyes see colours and light. Our ears hear sounds. Our nose helps us smell. Our tongue helps us taste. Our skin helps us feel things.",
+      "Tap each picture. We see sunlight, hear the bird, smell the mango, taste a drink from the cup, and feel the flower with our fingers.",
     ],
     questionText: "Let's discover our five senses",
     questionSpoken: "Tap each picture to discover which sense helps us enjoy it.",
@@ -53,7 +54,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     locationName: "Garden of Senses",
     introLine: "Match each garden thing with its sense partner! Tap a thing, then tap its sense.",
     questionText: "Match each thing with its sense",
-    questionSpoken: "Tap a garden thing, then tap the sense that enjoys it.",
+    questionSpoken: "Tap a picture from the garden. Then tap the body part you use to see, hear, smell, taste or feel it.",
     correctAnswer: "matched",
     options: ["matched", "sun", "bird"],
     xpReward: 10,
@@ -67,7 +68,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
       ],
     },
     hintLine: "We see the sun with eyes, hear the bird with ears, smell mango with our nose and taste from the cup with our tongue!",
-    successLine: "All matched! You know which sense enjoys each thing.",
+    successLine: "All matched! You matched each picture with the sense we use.",
     nextLine: "One friendly sense check!",
   },
   {
@@ -101,6 +102,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
   // ── Topic 2: My Family and Home ─────────────────────────────────────
   {
     id: "evs-home-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "family-home",
     phase: "teach",
@@ -139,9 +141,9 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     stopLabel: "Stop 5",
     title: "Sort Things Into Rooms",
     locationName: "Chacha's Home",
-    introLine: "Our things are mixed up! Tap a thing, then tap the room where it belongs.",
+    introLine: "Our things are mixed up! Tap an object. Then tap the room where it belongs.",
     questionText: "Sort each thing into its room",
-    questionSpoken: "Tap a thing, then tap the room where it belongs.",
+    questionSpoken: "Tap an object. Then tap the room where it belongs.",
     correctAnswer: "sorted",
     options: ["sorted", "kitchen", "bedroom", "garden"],
     xpReward: 10,
@@ -161,7 +163,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
       ],
     },
     hintLine: "Cups and bananas belong in the kitchen. Books help us read in the bedroom corner. Balls and flowers love the garden!",
-    successLine: "All sorted! Every thing is in its room — a tidy home makes everyone happy!",
+    successLine: "All sorted! Everything is in its place. Well done!",
     nextLine: "One friendly home check!",
   },
   {
@@ -194,6 +196,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
   // ── Topic 3: Plants Around Us ───────────────────────────────────────
   {
     id: "evs-plants-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "plants",
     phase: "teach",
@@ -203,8 +206,8 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     introLine: "Watch a tiny seed become a flowering plant! Tap the pictures in growing order.",
     teachSteps: [
       "A tiny seed sleeps in the soil. With water and sunlight, it wakes up and grows!",
-      "First a seed, then a sprout pops out, then a young plant grows taller, and finally a beautiful flower opens.",
-      "Tap the pictures in growing order: seed, sprout, young plant, flower. Plants need water and sunlight to grow!",
+      "First, there is a seed. A sprout grows from it. The young plant gets taller. Then a flower opens.",
+      "Tap the pictures in the order the plant grows: seed, sprout, young plant, flower. Plants need water and sunlight to grow!",
     ],
     questionText: "Let's watch a plant grow",
     questionSpoken: "Tap the pictures in growing order with Chacha.",
@@ -240,7 +243,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     locationName: "Plant Nursery",
     introLine: "Your turn, little gardener! Put the growing pictures in order: seed, water, sprout, sunlight!",
     questionText: "Put the plant-growing pictures in order",
-    questionSpoken: "Tap the pictures in growing order: seed, water, sprout, sunlight.",
+    questionSpoken: "Put the pictures in order to show how you would grow a plant.",
     correctAnswer: "completed",
     options: ["completed", "seed", "sun"],
     xpReward: 10,
@@ -287,13 +290,14 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
       ],
     },
     hintLine: "Take your time. Try each thing and watch the plant.",
-    successLine: "Plant check complete! Plants drink water and love sunlight — we must care for them!",
+    successLine: "Plant check complete! Plants take up water through their roots. Sunlight helps them grow.",
     nextLine: "Now let's visit the animals!",
   },
 
   // ── Topic 4: Animals Around Us ──────────────────────────────────────
   {
     id: "evs-animals-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "animals",
     phase: "teach",
@@ -302,7 +306,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     locationName: "Animal Friends",
     introLine: "Tap each animal picture and discover where it lives and how it moves!",
     teachSteps: [
-      "Birds live in trees and fly in the sky. Fish live in water and swim with their tails.",
+      "Many birds rest in trees and fly through the sky. Fish live in water and use their tails to swim.",
       "Dogs and cats live with us in our homes. Every animal has a home where it feels safe.",
       "Tap the animals: bird in the tree, fish in the pond, dog and cat in our house. Animals move in their own special ways!",
     ],
@@ -383,35 +387,36 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
   // ── Topic 5: Weather and Seasons ────────────────────────────────────
   {
     id: "evs-weather-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "weather",
     phase: "teach",
     stopLabel: "Stop 13",
     title: "Weather Watching",
     locationName: "Weather Station",
-    introLine: "Look up at the sky with Chacha! Tap each weather picture and learn what it tells us.",
+    introLine: "If you can, look out a window. What do you notice?",
     teachSteps: [
-      "Today the sun is shining — sunny weather! We can play outside and wear light clothes.",
-      "When dark clouds come and rain falls — rainy weather! We stay dry indoors and hear pitter-patter.",
-      "Wind pushes the trees and clouds drift by — windy and cloudy days. Weather helps us choose clothes and games!",
+      "Look out a window if you can. If you cannot see outside, use these pictures. Is the sky bright? Can you see clouds?",
+      "Look for falling rain or leaves moving. Leaves can move even when the sun is out.",
+      "Tell someone what you notice. Then tap each picture to see more clues.",
     ],
-    questionText: "Let's watch the weather",
-    questionSpoken: "Tap each weather picture with Chacha.",
+    questionText: "What can you see outside?",
+    questionSpoken: "Look outside, or use these pictures. Can you see clouds, rain, or leaves moving?",
     correctAnswer: "sun",
     options: ["sun", "rain", "cloud", "wind"],
     xpReward: 10,
     visual: {
       type: "story-scene",
       items: [
-        { id: "sun", label: "Sunny", kind: "sun", fact: "Sunny days are bright — wear light clothes and play outside!" },
-        { id: "rain", label: "Rainy", kind: "rain", fact: "Rainy days have falling drops — stay dry indoors!" },
+        { id: "sun", label: "Sunny", kind: "sun", fact: "A sunny sky has plenty of light. A sunny day can still feel cool." },
+        { id: "rain", label: "Rainy", kind: "rain", fact: "When water drops fall from the sky, it is raining." },
         { id: "cloud", label: "Cloudy", kind: "cloud", fact: "Clouds cover the sky like a soft blanket." },
         { id: "wind", label: "Windy", kind: "wind", fact: "Wind pushes trees and flies your kite!" },
       ],
     },
-    hintLine: "Tap the weather pictures with Chacha.",
-    successLine: "Weather watcher! Sunny, rainy, cloudy and windy — the sky tells us stories every day.",
-    nextLine: "Now sort games by weather!",
+    hintLine: "Tap the pictures to see weather clues. A day can have more than one clue.",
+    successLine: "You looked for clues about the weather!",
+    nextLine: "Now match each clue to the weather it shows.",
   },
   {
     id: "evs-weather-practice",
@@ -419,11 +424,11 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     topicId: "weather",
     phase: "practice",
     stopLabel: "Stop 14",
-    title: "Sort by Weather",
+    title: "Match the Weather Clues",
     locationName: "Weather Station",
-    introLine: "Tap a thing, then tap the weather basket where it belongs: sunny play or rainy indoor fun!",
-    questionText: "Sort each thing by weather",
-    questionSpoken: "Tap a thing, then tap the weather basket where it belongs.",
+    introLine: "Look at a clue. Put it with the weather it shows.",
+    questionText: "Which weather matches each clue?",
+    questionSpoken: "Tap a clue, then tap Sunny or Rainy.",
     correctAnswer: "sorted",
     options: ["sorted", "sunny", "rainy"],
     xpReward: 10,
@@ -434,14 +439,12 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
         { id: "rainy", label: "Rainy", kind: "rain" },
       ],
       items: [
-        { id: "ball", label: "Ball", kind: "ball", binId: "sunny" },
-        { id: "flower", label: "Flower", kind: "flower", binId: "sunny" },
-        { id: "book", label: "Book", kind: "book", binId: "rainy" },
-        { id: "cup", label: "Hot drink", kind: "cup", binId: "rainy" },
+        { id: "sunlight", label: "Bright sunlight", kind: "sun", binId: "sunny" },
+        { id: "drops", label: "Rain falling", kind: "rain", binId: "rainy" },
       ],
     },
-    hintLine: "Ball and flowers love sunny outdoor play. Books and hot drinks are perfect on rainy indoor days!",
-    successLine: "All sorted by weather! We choose clothes and games for the sky we see.",
+    hintLine: "Look for sunlight or falling rain.",
+    successLine: "You matched the clues! Sunlight and falling rain tell us about the weather.",
     nextLine: "One friendly weather check!",
   },
   {
@@ -452,32 +455,41 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     stopLabel: "Stop 15",
     title: "Friendly Check: Weather",
     locationName: "Weather Station",
-    introLine: "Friendly weather check! Pitter-patter! Rain is falling and the umbrella is hiding in the scene. Find it!",
-    questionText: "Find the umbrella hiding in the rainy scene!",
-    questionSpoken: "Find the umbrella hiding in the rainy scene.",
-    correctAnswer: "found",
-    options: ["found", "umbrella", "rain"],
+    introLine: "You are walking home. Rain starts to fall.",
+    questionText: "What will help you stay dry?",
+    questionSpoken: "Rain starts on your walk home. What will help you stay dry?",
+    correctAnswer: "umbrella",
+    options: ["ball", "umbrella", "book"],
     xpReward: 10,
     visual: {
-      type: "find-scene",
+      type: "picture-choice",
       items: [
-        { id: "rain-1", label: "Rain", kind: "rain" },
-        { id: "ball-1", label: "Ball", kind: "ball" },
-        { id: "cloud-1", label: "Cloud", kind: "cloud" },
-        { id: "umbrella-1", label: "Umbrella", kind: "umbrella" },
-        { id: "book-1", label: "Book", kind: "book" },
-        { id: "sun-1", label: "Sun", kind: "sun" },
+        {
+          "id": "ball",
+          "label": "Ball",
+          "kind": "ball"
+        },
+        {
+          "id": "umbrella",
+          "label": "Umbrella",
+          "kind": "umbrella"
+        },
+        {
+          "id": "book",
+          "label": "Book",
+          "kind": "book"
+        }
       ],
-      targetIds: ["umbrella-1"],
     },
-    hintLine: "Take your time. Search the rainy scene carefully.",
-    successLine: "Weather check complete! Umbrellas keep us dry on rainy days — clever weather thinking!",
+    hintLine: "Take your time. Think about what you could hold over your head.",
+    successLine: "An umbrella helps keep the falling rain off you.",
     nextLine: "Now let's pack a healthy plate!",
   },
 
   // ── Topic 6: Food, Health and Cleanliness ───────────────────────────
   {
     id: "evs-food-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "food-health",
     phase: "teach",
@@ -487,7 +499,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     introLine: "Tap each food picture and learn how it helps our bodies grow strong!",
     teachSteps: [
       "Bananas give us energy to play and learn! Carrots help our eyes see well. Eggs help our bodies grow strong.",
-      "Clean water keeps our body cool and happy. We drink clean water every day.",
+      "Our bodies need clean drinking water every day.",
       "Colourful foods from the garden — fruits and vegetables — make a superhero plate! Tap each food picture with Chacha.",
     ],
     questionText: "Let's meet healthy foods",
@@ -533,7 +545,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
       requiredIds: ["banana", "carrot"],
     },
     hintLine: "A healthy plate needs colour! Banana is a fruit. Carrot is a vegetable. Tap those two!",
-    successLine: "Healthy plate packed! Banana fruit plus carrot vegetable — a rainbow lunch!",
+    successLine: "You picked a banana and a carrot. A banana is a fruit, and a carrot is a vegetable.",
     nextLine: "One friendly health check!",
   },
   {
@@ -546,7 +558,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     locationName: "Kitchen Garden",
     introLine: "Friendly health check mission! You played outside and your hands are dirty. Put the handwashing steps in order before eating!",
     questionText: "Put the handwashing steps in order!",
-    questionSpoken: "Put the handwashing steps in order: wet hands, soap bubbles, rub palms together, rinse with clean water.",
+    questionSpoken: "Your hands got dirty while you played. Tap the handwashing pictures in the order you would do them.",
     correctAnswer: "completed",
     options: ["completed", "wash hands", "ball"],
     xpReward: 10,
@@ -565,14 +577,15 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
         { id: "soap", label: "Soap bubbles", kind: "cloud" },
       ],
     },
-    hintLine: "Take your time. First wet, then soap, then rub, then rinse.",
-    successLine: "Health check complete! Washing hands with clean water keeps germs away before eating!",
+    hintLine: "Take your time. Think about what you do before you put soap on your hands.",
+    successLine: "Health check complete! Washing your hands with soap and clean water helps wash away germs before you eat.",
     nextLine: "Now let's meet the helpers of our community!",
   },
 
   // ── Topic 7: People Who Help Us ─────────────────────────────────────
   {
     id: "evs-helpers-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "helpers",
     phase: "teach",
@@ -583,7 +596,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     teachSteps: [
       "Doctors help us when we are ill. They check us and give medicine so we feel better.",
       "Teachers help us learn new things every day. Farmers grow our food in the fields.",
-      "Firefighters bravely stop fires and keep us safe. Tap each helper and say their kind job with Chacha!",
+      "Firefighters bravely stop fires and keep us safe. Tap each helper and tell Chacha what they do.",
     ],
     questionText: "Let's meet our community helpers",
     questionSpoken: "Tap each helper picture to learn their job.",
@@ -659,6 +672,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
   // ── Topic 8: My Neighbourhood and Safety ────────────────────────────
   {
     id: "evs-neighbourhood-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "neighbourhood",
     phase: "teach",
@@ -669,7 +683,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     teachSteps: [
       "Our neighbourhood has homes, a school where we learn, and shops where we buy things we need.",
       "Roads connect all these places. Roads are busy with vehicles — we must watch carefully near roads!",
-      "If we ever feel lost or unsafe, we ask a trusted adult — a teacher, a parent, or a police helper. Tap each place with Chacha!",
+      "If we ever feel lost or unsafe, we ask a trusted adult — a teacher, a parent, or a police officer. Tap each place with Chacha!",
     ],
     questionText: "Let's explore our neighbourhood",
     questionSpoken: "Tap each place picture with Chacha.",
@@ -752,6 +766,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
   // ── Topic 9: Our Environment ────────────────────────────────────────
   {
     id: "evs-environment-introduce",
+    interactionStartsAtStep: 2,
     subject: "EVS",
     topicId: "environment",
     phase: "teach",
@@ -792,7 +807,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
     locationName: "Nature Garden",
     introLine: "Cleanup time! Tap a waste thing, then tap its bin: wet food waste or dry paper waste.",
     questionText: "Sort each waste thing into its bin",
-    questionSpoken: "Tap a waste thing, then tap the bin where it belongs.",
+    questionSpoken: "Tap an item you want to throw away. Then tap the bin where it belongs.",
     correctAnswer: "sorted",
     options: ["sorted", "wet bin", "dry bin"],
     xpReward: 10,
@@ -810,7 +825,7 @@ export const EVS_ACTIVITIES: readonly LearningActivity[] = [
       ],
     },
     hintLine: "Food leftovers like banana peels go in the wet bin. Paper and old things go in the dry bin!",
-    successLine: "All sorted! Wet and dry waste in the right bins keeps our surroundings clean!",
+    successLine: "All sorted! You put the wet and dry waste in the right bins. That helps keep our neighbourhood clean.",
     nextLine: "One last friendly environment check!",
   },
   {

@@ -94,7 +94,7 @@ describe("Maths teaching-stop gating coverage", () => {
       "utf8",
     );
     assert.match(shell, /COMPLETION_VISUAL_TYPES/);
-    assert.match(shell, /disabled=\{!exploreComplete\}/);
+    assert.match(shell, /disabled=\{isLastTeachStep && !exploreComplete\}/);
     assert.match(shell, /subject=\{subject\}/);
   });
 });

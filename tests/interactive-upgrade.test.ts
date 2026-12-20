@@ -8,6 +8,7 @@ import { ENGLISH_ACTIVITIES } from "../src/features/english/activities.ts";
 import { EVS_ACTIVITIES } from "../src/features/evs/activities.ts";
 import { HINDI_ACTIVITIES } from "../src/features/hindi/activities.ts";
 import { MATH_ACTIVITIES } from "../src/features/math/activities.ts";
+import { nextPatternShape } from "../src/features/math/operations.ts";
 import type { LearningActivity } from "../src/types/game.ts";
 
 const ALL_ACTIVITIES: readonly LearningActivity[] = [
@@ -25,6 +26,7 @@ describe("interactive upgrade mechanics", () => {
     assert.ok(count("find-scene") >= 2);
     assert.ok(count("experiment") >= 3);
     assert.ok(count("ten-frame") >= 2);
+    assert.ok(count("pattern") >= 1);
   });
 
   it("memory-match, find-scene, experiment and ten-frame data are consistent", () => {
@@ -40,7 +42,7 @@ describe("interactive upgrade mechanics", () => {
           break;
         }
         case "find-scene": {
-          assert.equal(activity.correctAnswer, "found", activity.id);
+          assert.equal(activity.correctAnswer, activity.id === "math-counting-check" ? String(visual.targetIds.length) : "found", activity.id);
           assert.ok(visual.targetIds.length >= 1, activity.id);
           const ids = new Set(visual.items.map((item) => item.id));
           for (const targetId of visual.targetIds) assert.ok(ids.has(targetId), activity.id);
@@ -63,6 +65,19 @@ describe("interactive upgrade mechanics", () => {
           assert.ok(visual.target >= 1 && visual.target <= 10, activity.id);
           assert.equal(Number(activity.correctAnswer), visual.target, activity.id);
           break;
+        case "pattern": {
+          const expected = nextPatternShape(visual.sequence);
+          assert.ok(expected, `${activity.id}: pattern must repeat`);
+          assert.equal(activity.correctAnswer, expected, activity.id);
+          assert.equal(new Set(visual.choices).size, visual.choices.length, activity.id);
+          assert.ok(visual.choices.includes(expected), activity.id);
+          assert.equal(
+            activity.options.filter((option) => option === expected).length,
+            1,
+            activity.id,
+          );
+          break;
+        }
         case "letter-forms":
           assert.ok(
             visual.forms.some((form) => form.text === activity.correctAnswer) ||

@@ -98,17 +98,19 @@ export function CompletionScreen({ xp, totalXp, starsEarned, onRestart, title, b
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onRestart}
-          className="inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-brand px-10 font-display text-xl font-extrabold text-white shadow-raised transition hover:-translate-y-0.5 hover:bg-brand-strong focus-visible:shadow-focus focus-visible:outline-none"
-        >
-          <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true" focusable="false">
-            <path d="M4 5v6h6M20 19v-6h-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 12a8 8 0 0 0-14.9-3L4 11M4 12a8 8 0 0 0 14.9 3l1.1-2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {MATH_STRINGS.restartButton}
-        </button>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={onRestart}
+            className="inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-brand px-10 font-display text-xl font-extrabold text-white shadow-raised transition hover:-translate-y-0.5 hover:bg-brand-strong focus-visible:shadow-focus focus-visible:outline-none"
+          >
+            <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true" focusable="false">
+              <path d="M4 5v6h6M20 19v-6h-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M20 12a8 8 0 0 0-14.9-3L4 11M4 12a8 8 0 0 0 14.9 3l1.1-2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Play again
+          </button>
+        </div>
 
         <p className="text-sm font-semibold text-muted">{MATH_STRINGS.backHomeNote ?? APP_TAGLINE}</p>
       </div>

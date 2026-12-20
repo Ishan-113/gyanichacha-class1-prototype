@@ -1,5 +1,6 @@
 import type { CharacterMood } from "@/types/game";
 import { cn } from "@/lib/utils";
+import { MascotArtwork } from "./MascotArtwork";
 
 /**
  * GyaniChacha — the guide character, redrawn as a consistent inline SVG
@@ -174,14 +175,21 @@ export interface ChachaMascotProps {
 }
 
 export function ChachaMascot({ mood, className, label }: ChachaMascotProps) {
-  const ariaLabel = label ?? `GyaniChacha is ${mood}`;
+  return (
+    <div role="img" aria-label={label ?? "GyaniChacha is " + mood} data-mascot-mood={mood}
+      className={cn("mascot", "mascot-" + mood, className ?? "size-24")}
+    >
+      <MascotArtwork character="chacha" mood={mood} fallback={<ChachaVector mood={mood} />} />
+    </div>
+  );
+}
 
+function ChachaVector({ mood }: Pick<ChachaMascotProps, "mood">) {
   return (
     <svg
       viewBox="0 0 280 320"
-      className={cn("mascot", `mascot-${mood}`, className)}
-      role="img"
-      aria-label={ariaLabel}
+      className="size-full"
+      aria-hidden="true"
       focusable="false"
     >
       {mood === "celebrating" ? (

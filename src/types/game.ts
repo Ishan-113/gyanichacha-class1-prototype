@@ -68,6 +68,17 @@ export interface ActivityVisualShapes {
   readonly targets: readonly ShapeKind[];
 }
 
+export interface ActivityVisualPattern {
+  readonly type: "pattern";
+  /**
+   * Repeating shape units shown in order. The child chooses which shape
+   * comes next, so the pattern continues without a blank in the middle.
+   */
+  readonly sequence: readonly ShapeKind[];
+  /** Distinct answer tiles shown below the pattern. */
+  readonly choices: readonly ShapeKind[];
+}
+
 export interface ActivityVisualJoin {
   readonly type: "join";
   readonly objectKind: "apple" | "star";
@@ -248,6 +259,7 @@ export type ActivityVisual =
   | ActivityVisualGroups
   | ActivityVisualCompare
   | ActivityVisualShapes
+  | ActivityVisualPattern
   | ActivityVisualJoin
   | ActivityVisualTakeAway
   | ActivityVisualPictureChoice
@@ -290,6 +302,8 @@ export interface LearningActivity {
    * speech bubble (story → why → worked demonstration). Teach/explore only.
    */
   readonly teachSteps?: readonly string[];
+  /** First zero-based teaching line that invites interaction; defaults to the first line. */
+  readonly interactionStartsAtStep?: number;
   readonly stopLabel: string;
   readonly title: string;
   readonly locationName: string;

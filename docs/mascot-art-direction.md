@@ -1,52 +1,45 @@
-# GyaniChacha Mascot Art Direction & Asset Specification
+﻿# GyaniChacha Mascot Art Direction & Asset Specification
 
-Status: interim v1 assets exist in code; production art is specified
-below but **not yet produced**. Nothing here replaces the existing
-GyaniChacha artwork, which remains the principal brand character and
-is unchanged.
+Status (updated): **Interim upgraded SVG artwork is integrated in code**. Premium AI-generated/raster character masters were **attempted but not produced** in this environment because the available image-generation tool returned Invalid credential for all 5 mascot jobs. No fake “premium PNG” assets were added.
 
-## Family rules (all five characters)
+## Current in-app assets (actual)
+- src/components/character/ChachaMascot.tsx — GyaniChacha (existing identity preserved; inline SVG).
+- src/components/character/SubjectMascot.tsx — Ganit Gajju, Polly, Tara, Moru (upgraded original SVGs with richer shading, consistent family styling, and mood-driven expressions/pose cues).
+- Moods supported in code: idle, happy, curious, 	hinking, explaining, encouraging, surprised, celebrating.
+- CSS motion classes (reduced-motion safe): src/app/globals.css (.mascot-*).
 
-- One family: soft rounded proportions, chibi-like head-to-body ratio
-  (head ≈ 45% of height), ink outline `#22304F` at consistent weight,
-  flat colour with one soft shading step, rosy cheek accents.
-- One face language: large white oval eyes with dark pupils and a
-  single highlight, simple brow strokes, small mouth — expressions
-  (happy, curious, thinking, explaining, celebrating, encouraging,
-  surprised, idle) change eyes/brows/mouth only, never identity.
-- Canvas: 240×240 viewBox for subject partners (existing code);
-  production masters at 1024×1024 with 12% safe padding.
-- Clear silhouettes at 64px small size; accessories limited to one
-  subject cue per character.
+## Remaining production-asset gap (required for true premium art)
+Create production character art (transparent PNG/WebP or SVG masters) for all five characters in the same family:
+1. **GyaniChacha** — friendly witty Indian teacher (main brand mascot).
+2. **Ganit Gajju** — cute blue baby elephant (Mathematics).
+3. **Polly** — colourful expressive parrot (English).
+4. **Tara** — friendly tiger explorer (EVS).
+5. **Moru** — beautiful friendly peacock (Hindi).
 
-## Characters
+## Required deliverables per character
+- Master: 1024x1024 transparent PNG (and optional SVG), 12% safe padding.
+- Views: front (required), 3/4 (recommended), side (recommended).
+- Expressions/poses (minimum): idle, happy, curious, thinking, explaining, encouraging, surprised, celebrating.
+- Small-size readability check at 64px.
+- Consistent lighting/materials/line language across all 5.
+- Subject palette discipline:
+  - Ganit Gajju: blue + warm yellow.
+  - Polly: green/teal + warm orange accent.
+  - Tara: orange + natural green.
+  - Moru: peacock blue/teal + gold.
 
-| Character | Subject | Silhouette cues | Palette | Accessory (one) |
-| --- | --- | --- | --- | --- |
-| GyaniChacha | Platform (existing, unchanged) | Salt-pepper hair, moustache, spectacles, kurta + Nehru waistcoat | Cream, navy, gold | Gold pen (existing) |
-| Ganit Gajju | Mathematics | Baby elephant: big ears, trunk, tiny tusks | Blue `#5DA9D6/#2F7FB8`, warm yellow | “123” badge |
-| Polly | English | Parrot: crest, layered wing, tail feathers | Green `#58B368`, teal, warm orange accents | Book with “A” |
-| Tara | EVS | Tiger cub: round ears, stripes, tail | Orange `#F29B4A`, natural green | Explorer backpack + leaf |
-| Moru | Hindi | Peacock chick: crest, feather fan | Peacock blue/teal, gold accents | Book with “अ” |
+## Drop-in naming convention (for future integration)
+Place files in public/assets/mascots/:
+- gyanichacha-idle.png, gyanichacha-happy.png, ... (or gyanichacha.png as default)
+- ganit-gajju-idle.png / ganit-gajju.png
+- polly-idle.png / polly.png
+- 	ara-idle.png / 	ara.png
+- moru-idle.png / moru.png
 
-## Required production deliverables (not yet created)
+When assets are available, update mascot components to prefer image assets by mood with SVG fallback (keep same props/API).
 
-For each subject partner (GyaniChacha already has production art):
-
-1. Front view, three-quarter view, side view (1024×1024 PNG/SVG masters).
-2. Expression sheet: happy, curious, thinking, explaining,
-   celebrating, encouraging, surprised, idle.
-3. Poses: idle, explaining (pointing/presenting), celebrating,
-   encouraging (thumbs-up equivalent per species).
-4. Grey-scale silhouette read at 64px; colour separation check.
-5. Export slices: web SVG (current slot) + PNG @1x/@2x for print/share.
-
-## Interim v1 (existing, working)
-
-`src/components/character/SubjectMascot.tsx` draws all four partners
-as original flat SVGs matching the family rules above, driven by the
-`MascotMood` states. Accessory groups carry the `mascot-accessory`
-class (CSS bob in celebrating/curious moods, reduced-motion safe).
-Replace the internals of each character function with production
-masters when commissioned — props, moods and integration stay stable.
-Do not substitute stock art, emoji, or unrelated images.
+## Identity rules (must preserve)
+- Same character family across all 5.
+- GyaniChacha remains the platform guide; subject mascots are companions.
+- No stock art, no emoji substitution, no unrelated mascot images.
+- Do not claim premium raster artwork is complete until real assets exist in repo and render in UI.
